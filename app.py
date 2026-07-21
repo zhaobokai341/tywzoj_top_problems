@@ -236,7 +236,23 @@ def get_problem_summary():
         data = [item for item in data if search.lower() in str(item).lower()]
     
     if sort_by in ['id', 'pass', 'submit']:
-        data.sort(key=lambda x: x.get(sort_by, 0), reverse=(sort_order == 'desc'))
+        def safe_sort_key(x):
+            val = x.get(sort_by, 0)
+            try:
+                return float(val)
+            except (ValueError, TypeError):
+                return 0
+        data.sort(key=safe_sort_key, reverse=(sort_order == 'desc'))
+    elif sort_by == 'submit_average':
+        def safe_sort_submit_rate(x):
+            try:
+                submit = float(x.get('submit', 0))
+                if submit == 0:
+                    return 0
+                return float(x.get('pass', 0)) / submit * 100
+            except (ValueError, TypeError):
+                return 0
+        data.sort(key=safe_sort_submit_rate, reverse=(sort_order == 'desc'))
     elif sort_by == 'problem_name':
         data.sort(key=lambda x: x.get('problem_name', ''), reverse=(sort_order == 'desc'))
     
@@ -362,7 +378,23 @@ def get_problems():
         data = [item for item in data if tag_filter in item.get('tags', [])]
     
     if sort_by in ['id', 'pass', 'submit']:
-        data.sort(key=lambda x: x.get(sort_by, 0), reverse=(sort_order == 'desc'))
+        def safe_sort_key_problems(x):
+            val = x.get(sort_by, 0)
+            try:
+                return float(val)
+            except (ValueError, TypeError):
+                return 0
+        data.sort(key=safe_sort_key_problems, reverse=(sort_order == 'desc'))
+    elif sort_by == 'submit_average':
+        def safe_sort_submit_rate_problems(x):
+            try:
+                submit = float(x.get('submit', 0))
+                if submit == 0:
+                    return 0
+                return float(x.get('pass', 0)) / submit * 100
+            except (ValueError, TypeError):
+                return 0
+        data.sort(key=safe_sort_submit_rate_problems, reverse=(sort_order == 'desc'))
     elif sort_by == 'problem_name':
         data.sort(key=lambda x: x.get('problem_name', ''), reverse=(sort_order == 'desc'))
     
