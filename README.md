@@ -13,13 +13,13 @@
 适合参加NOI/NOIP，参加编程竞赛的小/中学生，编程初学者和有一定基础的同学。
 
 ## 项目结构：
-images 题库所需要的图片
-result 题库原始网页和内容
-templates 前端文件
-app.py web文件
-problem_summary.json 题目概述
-problems.json 题目详情
-README.md 说明文档
+- images/ 题库所需要的图片
+- result/ 题库原始网页和内容
+- templates/ 前端文件
+- app.py web文件
+- problem_summary.json 题目概述
+- problems.json 题目详情
+- README.md 说明文档
 
 想直观看到网站题库，可以运行
 ```shell
@@ -31,4 +31,3 @@ pip install flask
 ```
 
 他会开启一个5000端口，让你不仅能查看题库，还能对题库进行管理
-
