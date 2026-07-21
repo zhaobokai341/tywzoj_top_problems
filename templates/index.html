@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件管理系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: #666;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            background: #e0e0e0;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .toolbar input[type="text"] {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        .toolbar input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+        }
+
+        th:hover {
+            background: #e9ecef;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.85em;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .pagination button {
+            padding: 8px 15px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .pagination button:hover:not(:disabled) {
+            background: #667eea;
+            color: white;
+        }
+
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination span {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: #333;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2em;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        .form-group textarea {
+            min-height: 200px;
+            font-family: monospace;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 3px 8px;
+            background: #667eea;
+            color: white;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin: 2px;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .preview-frame {
+            width: 100%;
+            height: 600px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .detail-link {
+            color: #667eea;
+            cursor: pointer;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .detail-link:hover {
+            color: #764ba2;
+        }
+
+        .detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .detail-header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .detail-header h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .detail-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .detail-meta-item {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+
+        .detail-meta-item label {
+            font-weight: 600;
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .detail-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .detail-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .detail-section pre {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', monospace;
+        }
+
+        .detail-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .detail-tag {
+            padding: 5px 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            font-size: 0.9em;
+        }
+
+        .back-btn {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="main-container">
+        <div class="header">
+            <h1>文件管理系统</h1>
+            <p>管理 Result 文件、Problem Summary 和 Problems 数据</p>
+        </div>
+
+        <div class="stats" id="stats">
+            <div class="stat-card">
+                <h3 id="result-count">-</h3>
+                <p>Result 文件</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="summary-count">-</h3>
+                <p>Problem Summary</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="problems-count">-</h3>
+                <p>Problems</p>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('result')">Result 文件</button>
+            <button class="tab" onclick="switchTab('summary')">Problem Summary</button>
+            <button class="tab" onclick="switchTab('problems')">Problems</button>
+        </div>
+
+        <div class="content">
+            <div id="result-tab">
+                <div class="toolbar">
+                    <input type="text" id="result-search" placeholder="搜索文件...">
+                    <select id="result-sort">
+                        <option value="name-asc">名称 (升序)</option>
+                        <option value="name-desc">名称 (降序)</option>
+                        <option value="size-asc">大小 (升序)</option>
+                        <option value="size-desc">大小 (降序)</option>
+                        <option value="modified-desc">修改时间 (最新)</option>
+                        <option value="modified-asc">修改时间 (最早)</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="showCreateResultModal()">创建文件</button>
+                    <button class="btn btn-danger" onclick="batchDeleteResultFiles()">批量删除</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" class="checkbox" onchange="toggleAllResultCheckboxes(this)"></th>
+                            <th>文件名</th>
+                            <th>大小</th>
+                            <th>修改时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="result-table-body">
+                        <tr><td colspan="5" class="loading">加载中...</td></tr>
+                    </tbody>
+                </table>
+                <div class="pagination" id="result-pagination"></div>
+            </div>
+
+            <div id="summary-tab" class="hidden">
+                <div class="toolbar">
+                    <input type="text" id="summary-search" placeholder="搜索题目...">
+                    <select id="summary-sort">
+                        <option value="id-asc">ID (升序)</option>
+                        <option value="id-desc">ID (降序)</option>
+                        <option value="problem_name-asc">名称 (升序)</option>
+                        <option value="problem_name-desc">名称 (降序)</option>
+                        <option value="pass-desc">通过数 (降序)</option>
+                        <option value="submit-desc">提交数 (降序)</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="showCreateSummaryModal()">添加题目</button>
+                    <button class="btn btn-danger" onclick="batchDeleteSummaryItems()">批量删除</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" class="checkbox" onchange="toggleAllSummaryCheckboxes(this)"></th>
+                            <th>ID</th>
+                            <th>题目名称</th>
+                            <th>通过</th>
+                            <th>提交</th>
+                            <th>通过率</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="summary-table-body">
+                        <tr><td colspan="7" class="loading">加载中...</td></tr>
+                    </tbody>
+                </table>
+                <div class="pagination" id="summary-pagination"></div>
+            </div>
+
+            <div id="problems-tab" class="hidden">
+                <div class="toolbar">
+                    <input type="text" id="problems-search" placeholder="搜索题目...">
+                    <select id="problems-tag-filter">
+                        <option value="">所有标签</option>
+                    </select>
+                    <select id="problems-sort">
+                        <option value="id-asc">ID (升序)</option>
+                        <option value="id-desc">ID (降序)</option>
+                        <option value="problem_name-asc">名称 (升序)</option>
+                        <option value="problem_name-desc">名称 (降序)</option>
+                        <option value="pass-desc">通过数 (降序)</option>
+                        <option value="submit-desc">提交数 (降序)</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="showCreateProblemModal()">添加题目</button>
+                    <button class="btn btn-danger" onclick="batchDeleteProblemItems()">批量删除</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" class="checkbox" onchange="toggleAllProblemsCheckboxes(this)"></th>
+                            <th>ID</th>
+                            <th>题目名称</th>
+                            <th>标签</th>
+                            <th>通过</th>
+                            <th>提交</th>
+                            <th>通过率</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="problems-table-body">
+                        <tr><td colspan="8" class="loading">加载中...</td></tr>
+                    </tbody>
+                </table>
+                <div class="pagination" id="problems-pagination"></div>
+            </div>
+
+            <div id="problem-detail-tab" class="hidden">
+                <button class="btn btn-secondary back-btn" onclick="backToProblemsList()">← 返回列表</button>
+                <div id="problem-detail-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="result-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="result-modal-title">编辑文件</h2>
+                <button class="close-btn" onclick="closeModal('result-modal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>文件名</label>
+                <input type="text" id="result-filename" placeholder="example.html">
+            </div>
+            <div class="form-group">
+                <label>内容</label>
+                <textarea id="result-content"></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="saveResultFile()">保存</button>
+        </div>
+    </div>
+
+    <div class="modal" id="summary-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="summary-modal-title">编辑题目</h2>
+                <button class="close-btn" onclick="closeModal('summary-modal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>ID</label>
+                <input type="number" id="summary-id" readonly>
+            </div>
+            <div class="form-group">
+                <label>题目名称</label>
+                <input type="text" id="summary-name">
+            </div>
+            <div class="form-group">
+                <label>链接</label>
+                <input type="text" id="summary-link">
+            </div>
+            <div class="form-group">
+                <label>通过数</label>
+                <input type="number" id="summary-pass">
+            </div>
+            <div class="form-group">
+                <label>提交数</label>
+                <input type="number" id="summary-submit">
+            </div>
+            <div class="form-group">
+                <label>通过率</label>
+                <input type="text" id="summary-average">
+            </div>
+            <button class="btn btn-primary" onclick="saveSummaryItem()">保存</button>
+        </div>
+    </div>
+
+    <div class="modal" id="problem-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="problem-modal-title">编辑题目</h2>
+                <button class="close-btn" onclick="closeModal('problem-modal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>ID</label>
+                <input type="number" id="problem-id" readonly>
+            </div>
+            <div class="form-group">
+                <label>题目名称</label>
+                <input type="text" id="problem-name">
+            </div>
+            <div class="form-group">
+                <label>链接</label>
+                <input type="text" id="problem-link">
+            </div>
+            <div class="form-group">
+                <label>通过数</label>
+                <input type="number" id="problem-pass">
+            </div>
+            <div class="form-group">
+                <label>提交数</label>
+                <input type="number" id="problem-submit">
+            </div>
+            <div class="form-group">
+                <label>通过率</label>
+                <input type="text" id="problem-average">
+            </div>
+            <div class="form-group">
+                <label>描述</label>
+                <textarea id="problem-description" style="min-height: 100px;"></textarea>
+            </div>
+            <div class="form-group">
+                <label>输入</label>
+                <textarea id="problem-input" style="min-height: 80px;"></textarea>
+            </div>
+            <div class="form-group">
+                <label>输出</label>
+                <textarea id="problem-output" style="min-height: 80px;"></textarea>
+            </div>
+            <div class="form-group">
+                <label>示例</label>
+                <textarea id="problem-example" style="min-height: 100px;"></textarea>
+            </div>
+            <div class="form-group">
+                <label>约束</label>
+                <textarea id="problem-constraints" style="min-height: 80px;"></textarea>
+            </div>
+            <div class="form-group">
+                <label>标签 (用逗号分隔)</label>
+                <input type="text" id="problem-tags" placeholder="入门, 顺序结构">
+            </div>
+            <button class="btn btn-primary" onclick="saveProblemItem()">保存</button>
+        </div>
+    </div>
+
+    <div class="modal" id="preview-modal">
+        <div class="modal-content" style="max-width: 1200px;">
+            <div class="modal-header">
+                <h2 id="preview-title">预览</h2>
+                <button class="close-btn" onclick="closeModal('preview-modal')">&times;</button>
+            </div>
+            <iframe class="preview-frame" id="preview-frame"></iframe>
+        </div>
+    </div>
+
+    <script>
+        let currentTab = 'result';
+        let currentPage = { result: 1, summary: 1, problems: 1 };
+        let editingFile = null;
+        let editingSummaryId = null;
+        let editingProblemId = null;
+
+        async function loadStats() {
+            const response = await fetch('/api/stats');
+            const stats = await response.json();
+            document.getElementById('result-count').textContent = stats.result_files;
+            document.getElementById('summary-count').textContent = stats.problem_summary_count;
+            document.getElementById('problems-count').textContent = stats.problems_count;
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('result-tab').classList.add('hidden');
+            document.getElementById('summary-tab').classList.add('hidden');
+            document.getElementById('problems-tab').classList.add('hidden');
+            
+            document.getElementById(`${tab}-tab`).classList.remove('hidden');
+            
+            if (tab === 'result') loadResultFiles();
+            else if (tab === 'summary') loadSummaryItems();
+            else if (tab === 'problems') loadProblemItems();
+        }
+
+        async function loadResultFiles() {
+            const search = document.getElementById('result-search').value;
+            const sort = document.getElementById('result-sort').value;
+            const [sort_by, sort_order] = sort.split('-');
+            
+            const response = await fetch(`/api/result/files?page=${currentPage.result}&search=${search}&sort_by=${sort_by}&sort_order=${sort_order}`);
+            const data = await response.json();
+            
+            const tbody = document.getElementById('result-table-body');
+            tbody.innerHTML = '';
+            
+            data.files.forEach(file => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><input type="checkbox" class="checkbox result-checkbox" value="${file.name}"></td>
+                    <td>${file.name}</td>
+                    <td>${formatSize(file.size)}</td>
+                    <td>${formatDate(file.modified)}</td>
+                    <td class="actions">
+                        <button class="btn btn-primary btn-sm" onclick="editResultFile('${file.name}')">编辑</button>
+                        <button class="btn btn-success btn-sm" onclick="previewResultFile('${file.name}')">预览</button>
+                        <button class="btn btn-secondary btn-sm" onclick="renameResultFile('${file.name}')">重命名</button>
+                        <button class="btn btn-secondary btn-sm" onclick="copyResultFile('${file.name}')">复制</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteResultFile('${file.name}')">删除</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            
+            renderPagination('result-pagination', data.page, data.pages, 'result');
+        }
+
+        async function loadSummaryItems() {
+            const search = document.getElementById('summary-search').value;
+            const sort = document.getElementById('summary-sort').value;
+            const [sort_by, sort_order] = sort.split('-');
+            
+            const response = await fetch(`/api/json/problem_summary?page=${currentPage.summary}&search=${search}&sort_by=${sort_by}&sort_order=${sort_order}`);
+            const data = await response.json();
+            
+            const tbody = document.getElementById('summary-table-body');
+            tbody.innerHTML = '';
+            
+            data.data.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><input type="checkbox" class="checkbox summary-checkbox" value="${item.id}"></td>
+                    <td>${item.id}</td>
+                    <td>${item.problem_name}</td>
+                    <td>${item.pass}</td>
+                    <td>${item.submit}</td>
+                    <td>${item.submit_average}</td>
+                    <td class="actions">
+                        <button class="btn btn-primary btn-sm" onclick="editSummaryItem(${item.id})">编辑</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteSummaryItem(${item.id})">删除</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            
+            renderPagination('summary-pagination', data.page, data.pages, 'summary');
+        }
+
+        async function loadProblemItems() {
+            const search = document.getElementById('problems-search').value;
+            const tag = document.getElementById('problems-tag-filter').value;
+            const sort = document.getElementById('problems-sort').value;
+            const [sort_by, sort_order] = sort.split('-');
+            
+            const response = await fetch(`/api/json/problems?page=${currentPage.problems}&search=${search}&tag=${tag}&sort_by=${sort_by}&sort_order=${sort_order}`);
+            const data = await response.json();
+            
+            const tbody = document.getElementById('problems-table-body');
+            tbody.innerHTML = '';
+            
+            data.data.forEach(item => {
+                const tags = item.tags.map(t => `<span class="tag">${t}</span>`).join('');
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><input type="checkbox" class="checkbox problems-checkbox" value="${item.id}"></td>
+                    <td><span class="detail-link" onclick="showProblemDetail(${item.id})">${item.id}</span></td>
+                    <td><span class="detail-link" onclick="showProblemDetail(${item.id})">${item.problem_name}</span></td>
+                    <td>${tags}</td>
+                    <td>${item.pass}</td>
+                    <td>${item.submit}</td>
+                    <td>${item.submit_average}</td>
+                    <td class="actions">
+                        <button class="btn btn-primary btn-sm" onclick="editProblemItem(${item.id})">编辑</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteProblemItem(${item.id})">删除</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            
+            const tagSelect = document.getElementById('problems-tag-filter');
+            if (tagSelect.options.length <= 1) {
+                data.tags.forEach(tag => {
+                    const option = document.createElement('option');
+                    option.value = tag;
+                    option.textContent = tag;
+                    tagSelect.appendChild(option);
+                });
+            }
+            
+            renderPagination('problems-pagination', data.page, data.pages, 'problems');
+        }
+
+        function renderPagination(containerId, current, total, type) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = `
+                <button onclick="changePage('${type}', ${current - 1})" ${current <= 1 ? 'disabled' : ''}>上一页</button>
+                <span>第</span>
+                <input type="number" 
+                       id="${type}-page-input" 
+                       value="${current}" 
+                       min="1" 
+                       max="${total}" 
+                       style="width: 60px; padding: 5px; text-align: center; border: 2px solid #667eea; border-radius: 5px;"
+                       onkeypress="if(event.key==='Enter') jumpToPage('${type}', ${total})">
+                <span>/ ${total} 页</span>
+                <button onclick="jumpToPage('${type}', ${total})">跳转</button>
+                <button onclick="changePage('${type}', ${current + 1})" ${current >= total ? 'disabled' : ''}>下一页</button>
+            `;
+        }
+
+        function jumpToPage(type, total) {
+            const input = document.getElementById(`${type}-page-input`);
+            let page = parseInt(input.value);
+            
+            if (isNaN(page) || page < 1) {
+                page = 1;
+            } else if (page > total) {
+                page = total;
+            }
+            
+            currentPage[type] = page;
+            
+            if (type === 'result') loadResultFiles();
+            else if (type === 'summary') loadSummaryItems();
+            else if (type === 'problems') loadProblemItems();
+        }
+
+        function changePage(type, page) {
+            currentPage[type] = page;
+            if (type === 'result') loadResultFiles();
+            else if (type === 'summary') loadSummaryItems();
+            else if (type === 'problems') loadProblemItems();
+        }
+
+        function formatSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(2) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function formatDate(timestamp) {
+            return new Date(timestamp * 1000).toLocaleString('zh-CN');
+        }
+
+        function toggleAllResultCheckboxes(checkbox) {
+            document.querySelectorAll('.result-checkbox').forEach(cb => cb.checked = checkbox.checked);
+        }
+
+        function toggleAllSummaryCheckboxes(checkbox) {
+            document.querySelectorAll('.summary-checkbox').forEach(cb => cb.checked = checkbox.checked);
+        }
+
+        function toggleAllProblemsCheckboxes(checkbox) {
+            document.querySelectorAll('.problems-checkbox').forEach(cb => cb.checked = checkbox.checked);
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        async function showCreateResultModal() {
+            editingFile = null;
+            document.getElementById('result-modal-title').textContent = '创建文件';
+            document.getElementById('result-filename').value = '';
+            document.getElementById('result-filename').disabled = false;
+            document.getElementById('result-content').value = '';
+            document.getElementById('result-modal').classList.add('active');
+        }
+
+        async function editResultFile(filename) {
+            editingFile = filename;
+            const response = await fetch(`/api/result/file/${filename}`);
+            const data = await response.json();
+            
+            document.getElementById('result-modal-title').textContent = '编辑文件';
+            document.getElementById('result-filename').value = filename;
+            document.getElementById('result-filename').disabled = true;
+            document.getElementById('result-content').value = data.content;
+            document.getElementById('result-modal').classList.add('active');
+        }
+
+        async function saveResultFile() {
+            const filename = document.getElementById('result-filename').value;
+            const content = document.getElementById('result-content').value;
+            
+            if (!filename) {
+                alert('请输入文件名');
+                return;
+            }
+            
+            if (editingFile) {
+                await fetch(`/api/result/file/${editingFile}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ content })
+                });
+            } else {
+                await fetch('/api/result/file', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ filename, content })
+                });
+            }
+            
+            closeModal('result-modal');
+            loadResultFiles();
+            loadStats();
+        }
+
+        async function deleteResultFile(filename) {
+            if (!confirm(`确定要删除 ${filename} 吗？`)) return;
+            
+            await fetch(`/api/result/file/${filename}`, { method: 'DELETE' });
+            loadResultFiles();
+            loadStats();
+        }
+
+        async function batchDeleteResultFiles() {
+            const checkboxes = document.querySelectorAll('.result-checkbox:checked');
+            if (checkboxes.length === 0) {
+                alert('请选择要删除的文件');
+                return;
+            }
+            
+            if (!confirm(`确定要删除选中的 ${checkboxes.length} 个文件吗？`)) return;
+            
+            const filenames = Array.from(checkboxes).map(cb => cb.value);
+            await fetch('/api/result/files/batch', {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ filenames })
+            });
+            
+            loadResultFiles();
+            loadStats();
+        }
+
+        async function renameResultFile(filename) {
+            const newFilename = prompt('输入新文件名:', filename);
+            if (!newFilename || newFilename === filename) return;
+            
+            await fetch(`/api/result/file/${filename}/rename`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ new_filename: newFilename })
+            });
+            
+            loadResultFiles();
+        }
+
+        async function copyResultFile(filename) {
+            const newFilename = prompt('输入新文件名:', 'copy_' + filename);
+            if (!newFilename) return;
+            
+            await fetch(`/api/result/file/${filename}/copy`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ new_filename: newFilename })
+            });
+            
+            loadResultFiles();
+            loadStats();
+        }
+
+        async function previewResultFile(filename) {
+            document.getElementById('preview-title').textContent = '预览: ' + filename;
+            document.getElementById('preview-frame').src = `/api/result/file/${filename}/preview`;
+            document.getElementById('preview-modal').classList.add('active');
+        }
+
+        function showCreateSummaryModal() {
+            editingSummaryId = null;
+            document.getElementById('summary-modal-title').textContent = '添加题目';
+            document.getElementById('summary-id').value = '';
+            document.getElementById('summary-name').value = '';
+            document.getElementById('summary-link').value = '';
+            document.getElementById('summary-pass').value = '';
+            document.getElementById('summary-submit').value = '';
+            document.getElementById('summary-average').value = '';
+            document.getElementById('summary-modal').classList.add('active');
+        }
+
+        async function editSummaryItem(id) {
+            editingSummaryId = id;
+            const response = await fetch(`/api/json/problem_summary/item/${id}`);
+            const data = await response.json();
+            
+            document.getElementById('summary-modal-title').textContent = '编辑题目';
+            document.getElementById('summary-id').value = data.id;
+            document.getElementById('summary-name').value = data.problem_name;
+            document.getElementById('summary-link').value = data.link;
+            document.getElementById('summary-pass').value = data.pass;
+            document.getElementById('summary-submit').value = data.submit;
+            document.getElementById('summary-average').value = data.submit_average;
+            document.getElementById('summary-modal').classList.add('active');
+        }
+
+        async function saveSummaryItem() {
+            const data = {
+                problem_name: document.getElementById('summary-name').value,
+                link: document.getElementById('summary-link').value,
+                pass: parseInt(document.getElementById('summary-pass').value),
+                submit: parseInt(document.getElementById('summary-submit').value),
+                submit_average: document.getElementById('summary-average').value
+            };
+            
+            if (editingSummaryId) {
+                await fetch(`/api/json/problem_summary/item/${editingSummaryId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+            } else {
+                await fetch('/api/json/problem_summary/item', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+            }
+            
+            closeModal('summary-modal');
+            loadSummaryItems();
+            loadStats();
+        }
+
+        async function deleteSummaryItem(id) {
+            if (!confirm('确定要删除这个题目吗？')) return;
+            
+            await fetch(`/api/json/problem_summary/item/${id}`, { method: 'DELETE' });
+            loadSummaryItems();
+            loadStats();
+        }
+
+        async function batchDeleteSummaryItems() {
+            const checkboxes = document.querySelectorAll('.summary-checkbox:checked');
+            if (checkboxes.length === 0) {
+                alert('请选择要删除的题目');
+                return;
+            }
+            
+            if (!confirm(`确定要删除选中的 ${checkboxes.length} 个题目吗？`)) return;
+            
+            const ids = Array.from(checkboxes).map(cb => parseInt(cb.value));
+            await fetch('/api/json/problem_summary/items/batch', {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ids })
+            });
+            
+            loadSummaryItems();
+            loadStats();
+        }
+
+        function showCreateProblemModal() {
+            editingProblemId = null;
+            document.getElementById('problem-modal-title').textContent = '添加题目';
+            document.getElementById('problem-id').value = '';
+            document.getElementById('problem-name').value = '';
+            document.getElementById('problem-link').value = '';
+            document.getElementById('problem-pass').value = '';
+            document.getElementById('problem-submit').value = '';
+            document.getElementById('problem-average').value = '';
+            document.getElementById('problem-description').value = '';
+            document.getElementById('problem-input').value = '';
+            document.getElementById('problem-output').value = '';
+            document.getElementById('problem-example').value = '';
+            document.getElementById('problem-constraints').value = '';
+            document.getElementById('problem-tags').value = '';
+            document.getElementById('problem-modal').classList.add('active');
+        }
+
+        async function editProblemItem(id) {
+            editingProblemId = id;
+            const response = await fetch(`/api/json/problems/item/${id}`);
+            const data = await response.json();
+            
+            document.getElementById('problem-modal-title').textContent = '编辑题目';
+            document.getElementById('problem-id').value = data.id;
+            document.getElementById('problem-name').value = data.problem_name;
+            document.getElementById('problem-link').value = data.link;
+            document.getElementById('problem-pass').value = data.pass;
+            document.getElementById('problem-submit').value = data.submit;
+            document.getElementById('problem-average').value = data.submit_average;
+            document.getElementById('problem-description').value = data.description;
+            document.getElementById('problem-input').value = data.input;
+            document.getElementById('problem-output').value = data.output;
+            document.getElementById('problem-example').value = data.example;
+            document.getElementById('problem-constraints').value = data.constraints;
+            document.getElementById('problem-tags').value = data.tags.join(', ');
+            document.getElementById('problem-modal').classList.add('active');
+        }
+
+        async function saveProblemItem() {
+            const tags = document.getElementById('problem-tags').value
+                .split(',')
+                .map(t => t.trim())
+                .filter(t => t);
+            
+            const data = {
+                problem_name: document.getElementById('problem-name').value,
+                link: document.getElementById('problem-link').value,
+                pass: parseInt(document.getElementById('problem-pass').value),
+                submit: parseInt(document.getElementById('problem-submit').value),
+                submit_average: document.getElementById('problem-average').value,
+                description: document.getElementById('problem-description').value,
+                input: document.getElementById('problem-input').value,
+                output: document.getElementById('problem-output').value,
+                example: document.getElementById('problem-example').value,
+                constraints: document.getElementById('problem-constraints').value,
+                tags: tags
+            };
+            
+            if (editingProblemId) {
+                await fetch(`/api/json/problems/item/${editingProblemId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+            } else {
+                await fetch('/api/json/problems/item', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+            }
+            
+            closeModal('problem-modal');
+            loadProblemItems();
+            loadStats();
+        }
+
+        async function deleteProblemItem(id) {
+            if (!confirm('确定要删除这个题目吗？')) return;
+            
+            await fetch(`/api/json/problems/item/${id}`, { method: 'DELETE' });
+            loadProblemItems();
+            loadStats();
+        }
+
+        async function batchDeleteProblemItems() {
+            const checkboxes = document.querySelectorAll('.problems-checkbox:checked');
+            if (checkboxes.length === 0) {
+                alert('请选择要删除的题目');
+                return;
+            }
+            
+            if (!confirm(`确定要删除选中的 ${checkboxes.length} 个题目吗？`)) return;
+            
+            const ids = Array.from(checkboxes).map(cb => parseInt(cb.value));
+            await fetch('/api/json/problems/items/batch', {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ids })
+            });
+            
+            loadProblemItems();
+            loadStats();
+        }
+
+        async function showProblemDetail(id) {
+            const response = await fetch(`/api/json/problems/item/${id}`);
+            const data = await response.json();
+            
+            const tags = data.tags.map(t => `<span class="detail-tag">${t}</span>`).join('');
+            
+            function renderMarkdownImages(text) {
+                if (!text) return '';
+                const imagePattern = /!\[([^\]]*)\]\(([^)]+)\)/g;
+                return text.replace(imagePattern, (match, alt, src) => {
+                    return `<img src="${src}" alt="${alt}" style="max-width: 100%; height: auto; display: block; margin: 10px auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">`;
+                });
+            }
+            
+            const detailHtml = `
+                <div class="detail-header">
+                    <h1>${data.problem_name}</h1>
+                    <p style="color: #666; margin-top: 10px;">题目ID: ${data.id}</p>
+                    <div class="detail-meta">
+                        <div class="detail-meta-item">
+                            <label>通过数</label>
+                            <div>${data.pass}</div>
+                        </div>
+                        <div class="detail-meta-item">
+                            <label>提交数</label>
+                            <div>${data.submit}</div>
+                        </div>
+                        <div class="detail-meta-item">
+                            <label>通过率</label>
+                            <div>${data.submit_average}</div>
+                        </div>
+                        <div class="detail-meta-item">
+                            <label>链接</label>
+                            <div><a href="${data.link}" target="_blank" style="color: #667eea;">${data.link}</a></div>
+                        </div>
+                    </div>
+                    <div class="detail-tags">
+                        ${tags}
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h2>题目描述</h2>
+                    <pre>${renderMarkdownImages(data.description) || '暂无描述'}</pre>
+                </div>
+
+                <div class="detail-section">
+                    <h2>输入格式</h2>
+                    <pre>${renderMarkdownImages(data.input) || '暂无输入格式说明'}</pre>
+                </div>
+
+                <div class="detail-section">
+                    <h2>输出格式</h2>
+                    <pre>${renderMarkdownImages(data.output) || '暂无输出格式说明'}</pre>
+                </div>
+
+                <div class="detail-section">
+                    <h2>示例</h2>
+                    <pre>${renderMarkdownImages(data.example) || '暂无示例'}</pre>
+                </div>
+
+                <div class="detail-section">
+                    <h2>数据范围与约束</h2>
+                    <pre>${renderMarkdownImages(data.constraints) || '暂无约束条件'}</pre>
+                </div>
+            `;
+            
+            document.getElementById('problem-detail-content').innerHTML = detailHtml;
+            
+            document.getElementById('problems-tab').classList.add('hidden');
+            document.getElementById('problem-detail-tab').classList.remove('hidden');
+        }
+
+        function backToProblemsList() {
+            document.getElementById('problem-detail-tab').classList.add('hidden');
+            document.getElementById('problems-tab').classList.remove('hidden');
+            loadProblemItems();
+        }
+
+        document.getElementById('result-search').addEventListener('input', () => {
+            currentPage.result = 1;
+            loadResultFiles();
+        });
+
+        document.getElementById('result-sort').addEventListener('change', () => {
+            currentPage.result = 1;
+            loadResultFiles();
+        });
+
+        document.getElementById('summary-search').addEventListener('input', () => {
+            currentPage.summary = 1;
+            loadSummaryItems();
+        });
+
+        document.getElementById('summary-sort').addEventListener('change', () => {
+            currentPage.summary = 1;
+            loadSummaryItems();
+        });
+
+        document.getElementById('problems-search').addEventListener('input', () => {
+            currentPage.problems = 1;
+            loadProblemItems();
+        });
+
+        document.getElementById('problems-tag-filter').addEventListener('change', () => {
+            currentPage.problems = 1;
+            loadProblemItems();
+        });
+
+        document.getElementById('problems-sort').addEventListener('change', () => {
+            currentPage.problems = 1;
+            loadProblemItems();
+        });
+
+        window.addEventListener('load', () => {
+            loadStats();
+            loadResultFiles();
+        });
+    </script>
+</body>
+</html>

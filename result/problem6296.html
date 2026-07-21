@@ -1,0 +1,445 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" style="position: fixed; width: 100%; overflow: hidden; ">
+<head>
+  <meta charset="utf-8">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=1200">
+  <title>「算阶 」「0X60图论 」岛屿 - 题目 - TYWZOJ</title>
+  
+    <link rel="icon" href="https://cdn.tywzoj.top/self/icon.ico">
+  
+  <link href="https://cdn.tywzoj.top/cdnjs/semantic-ui/2.4.1/semantic.min.css" rel="stylesheet">
+  <link href="https://cdn.tywzoj.top/self/tomorrow.css?20220313" rel="stylesheet">
+  <link href="https://cdn.tywzoj.top/self/math.css" rel="stylesheet">
+  <link href="https://cdn.tywzoj.top/self/style.css?20181212" rel="stylesheet">
+  <link href="https://cdn.tywzoj.top/cdnjs/morris.js/0.5.1/morris.css" rel="stylesheet">
+  
+    <link href="https://cdn.tywzoj.top/google-fonts/fira-mono.css" rel="stylesheet">
+    <link href="https://cdn.tywzoj.top/google-fonts/lato.css" rel="stylesheet">
+    <link href="https://cdn.tywzoj.top/google-fonts/open-sans.css" rel="stylesheet">
+    <link href="https://cdn.tywzoj.top/google-fonts/exo-2.css" rel="stylesheet">
+  
+  <script src="https://cdn.tywzoj.top/cdnjs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://cdn.tywzoj.top/cdnjs/clipboard/2.0.10/clipboard.min.js"></script>
+  
+</head>
+<body style="position: relative; margin-top: 49px; height: calc(100% - 49px); overflow-y: overlay; ">
+<div class="ui fixed borderless menu" style="position: fixed; height: 49px; ">
+  <div class="ui container">
+    
+    <a class="header item" href="/"><img src="https://cdn.tywzoj.top/self/logo.svg"
+                                         style="width: 140px; height: 80px; "></a>
+    
+    <a class="item" href="/"><i class="home icon"></i> 首页</a>
+    
+      <a class="item active" href="/problems"><i class="list icon"></i>
+        题库</a>
+      <a class="item" href="/homeworks"><i
+          class="book icon"></i>
+        作业</a>
+      <a class="item" href="/contests"><i
+          class="calendar icon"></i> 比赛</a>
+      <a class="item" href="/submissions"><i
+          class="tasks icon"></i> 评测</a>
+      <a class="item" href="/ranklist"><i
+          class="signal icon"></i>
+        排名</a>
+      <a class="item" href="/userlist"><i class="user icon"></i>
+        用户</a>
+      <a class="item" href="/groups"><i class="users icon"></i>
+        用户组</a>
+      <a class="item"
+         href="/discussion/global"><i class="comments icon"></i> 讨论</a>
+    
+    <a class="item" href="/help"><i class="help circle icon"></i> 帮助</a>
+    
+    <div class="right menu">
+      
+        <a href="/user/2239" style="color: inherit; ">
+          <div class="ui simple dropdown item">
+            2026-J-W03
+            
+            <i class="dropdown icon"></i>
+            <div class="menu">
+              <a class="item" href="/user/2239/edit"><i class="edit icon"></i>修改资料</a>
+              <a class="item" id="theme-mode" onclick="setDark()"><i class="moon icon"></i>暗色主题</a>
+              
+              <a class="item" href-post="/logout?url=%2Fproblem%2F6296"><i
+                  class="power icon"></i>注销</a>
+            </div>
+          </div>
+        </a>
+      
+      <script>
+        localStorage.getItem("dark-mode") && setDark();
+
+        function setLight() {
+          $("#dark-mode").remove();
+          $("#theme-mode")
+            .html('<i class="moon icon"></i>暗色主题')
+            .attr("onclick", "setDark()");
+          localStorage.removeItem("dark-mode");
+        }
+
+        function setDark() {
+          $("<link>").attr({
+            rel: "stylesheet",
+            type: "text/css",
+            href: "https://cdn.tywzoj.top/self/dark.css",
+            id: "dark-mode",
+          }).appendTo("head");
+          $("#theme-mode")
+            .html('<i class="sun icon"></i>明亮主题')
+            .attr("onclick", "setLight()");
+          localStorage.setItem("dark-mode", "1");
+        }
+      </script>
+    </div>
+  </div>
+</div>
+<div style="margin-top: 28px; ">
+  <div class="ui main container">
+
+<style>
+#languages-menu::-webkit-scrollbar, #testcase-menu::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+}
+
+#languages-menu .item::after, #testcase-menu .item::after {
+    display: none;
+}
+</style>
+
+<script>
+  window.pathLib = "https://cdn.tywzoj.top/cdnjs/";
+  window.pathSelfLib = "https://cdn.tywzoj.top/self/";
+  
+  var originalConsoleWarn = console.warn;
+  console.warn = function (message) {
+    if (message.startsWith('Duplicate definition of module')) return;
+    originalConsoleWarn.apply(console, arguments);
+  };
+</script>
+
+<!-- Load monaco-editor -->
+<script src="https://cdn.tywzoj.top/cdnjs/monaco-editor/0.16.2/min/vs/loader.js"></script>
+<script src="https://cdn.tywzoj.top/self/monaco-editor.js"></script>
+<link rel="stylesheet" href="https://cdn.tywzoj.top/self/monaco-editor.css">
+
+
+
+
+<div class="ui center aligned grid">
+    <div class="row">
+      <h1 class="ui header">
+        
+          #6296. 「算阶 」「0X60图论 」岛屿
+        
+      </h1>
+    </div>
+    
+      <div class="row" style="margin-top: -15px">
+          <span class="ui label">内存限制：512 MiB</span>
+          <span class="ui label">时间限制：1000 ms</span>
+          
+            <span class="ui label">标准输入输出</span>
+          
+      </div>
+    
+    
+      <div class="row" style="margin-top: -23px">
+          <span class="ui label">题目类型：传统</span>
+          <span class="ui label">评测方式：文本比较</span>
+      </div>
+    
+    
+        <div class="row" style="margin-top: -23px">
+            <span class="ui label">上传者：
+            
+              <a href="/user/58">FionaMeng</a>
+            
+            </span>
+            
+            <span class="ui label">用户限制： Lv.0</span>
+        </div>
+    
+</div>
+<div class="ui grid">
+  <div class="row">
+    <div class="column">
+      <div class="ui buttons">
+        
+          
+            <a class="small ui primary button" href="#submit_code">提交</a>
+          
+          <a class="small ui positive button" href="/submissions?problem_id=6296">提交记录</a>
+          <a class="small ui orange button" href="/problem/6296/statistics/fastest">统计</a>
+          
+          <a class="small ui yellow button" href="/problem/6296/testdata">测试数据</a>
+          
+          
+          <a class="small ui brown button" href="/discussion/problem/6296" style="position: relative; ">
+            讨论
+            
+          </a>
+        
+      </div>
+      
+        <div class="ui buttons right floated">
+          
+          
+        </div>
+      
+    </div>
+  </div>
+  
+  <div class="row">
+    <div class="column">
+      <h4 class="ui top attached block header">题目描述</h4>
+      <div class="ui bottom attached segment font-content"><div style="position: relative; overflow: hidden; transform: translate3d(0, 0, 0); "><p>你将要游览一个有N个岛屿的公园。</p>
+<p>从每一个岛i出发，只建造一座桥。桥的长度以Li表示。公园内总共有N座桥。尽管每座桥由一个岛连到另一个岛，但每座桥均可以双向行走。同时，每一对这样的岛屿，都有一艘专用的往来两岛之间的渡船。</p>
+<p>相对于乘船而言，你更喜欢步行。你希望所经过的桥的总长度尽可能的长，但受到以下的限制。</p>
+<p>? 可以自行挑选一个岛开始游览。</p>
+<p>? 任何一个岛都不能游览一次以上。</p>
+<p>? 无论任何时间你都可以由你现在所在的岛S去另一个你从未到过的岛D。</p>
+<p>由S到D可以有以下方法：</p>
+<p>o 步行：仅当两个岛之间有一座桥时才有可能。对于这种情况，桥的长度会累加到你步行的总距离；</p>
+<p>或者 o 渡船：你可以选择这种方法，仅当没有任何桥和/或以前使用过的渡船的组合可以由S走到D（当检查是否可到达时，你应该考虑所有的路径，包括经过你曾游览过的那些岛）。</p>
+<p>注意，你不必游览所有的岛，也可能无法走完所有的桥。 任务 编写一个程序，给定N座桥以及它们的长度，按照上述的规则，计算你可以走过的桥的最大长度。 限制 2 &lt;= N &lt;= 1,000,000 公园内的岛屿数目。 1&lt;= Li &lt;= 100,000,000 桥i的长度。</p>
+</div></div>
+    </div>
+  </div>
+  
+  
+  <div class="row">
+    <div class="column">
+        <h4 class="ui top attached block header">输入格式</h4>
+        <div class="ui bottom attached segment font-content"><div style="position: relative; overflow: hidden; transform: translate3d(0, 0, 0); "><p>? 第一行包含N个整数，即公园内岛屿的数目。岛屿由1到N编号。</p>
+<p>? 随后的N行每一行用来表示一个岛。第i 行由两个以单空格分隔的整数，表示由岛i筑的桥。第一个整数表示桥另一端的岛，第二个整数表示该桥的长度Li。</p>
+<p>你可以假设对於每座桥，其端点总是位于不同的岛上。</p>
+</div></div>
+    </div>
+  </div>
+  
+  
+    <div class="row">
+        <div class="column">
+          <h4 class="ui top attached block header">输出格式</h4>
+          <div class="ui bottom attached segment font-content"><div style="position: relative; overflow: hidden; transform: translate3d(0, 0, 0); "><p>你的程序必须向标准输出写出包含一个整数的单一行，即可能的最大步行距离。</p>
+<p>注1：对某些测试，答案可能无法放进32-bit整数，你要取得这道题的满分，可能需要用Pascal的int64或C/C++的long long类型。</p>
+<p>注2：在比赛环境运行Pascal程序，由标准输入读入64-bit数据比32-bit数据要慢得多，即使被读取的数据可以32-bit表示。我们建议把输入数据读入到32-bit数据类型。 评分 N不会超过4,000。</p>
+</div></div>
+        </div>
+    </div>
+  
+  
+    <div class="row">
+        <div class="column">
+          <h4 class="ui top attached block header">样例</h4>
+          <div class="ui bottom attached segment font-content"><div style="position: relative; overflow: hidden; transform: translate3d(0, 0, 0); "><p>####Sample Input</p>
+<div class="ui existing segment"><pre style="margin-top: 0; margin-bottom: 0; "><code>7
+3 8
+7 2
+4 2
+1 4
+1 9
+3 4
+2 3
+</code></pre></div>
+<p>####Sample Output</p>
+<div class="ui existing segment"><pre style="margin-top: 0; margin-bottom: 0; "><code>24
+</code></pre></div>
+</div></div>
+        </div>
+    </div>
+  
+  
+    <div class="row">
+        <div class="column">
+          <h4 class="ui top attached block header">数据范围与提示</h4>
+          <div class="ui bottom attached segment font-content"><div style="position: relative; overflow: hidden; transform: translate3d(0, 0, 0); "><p>样例N=7座桥，分别为(1-3),(2-7),(3-4),(5-1),(6,3)和(7,2)。注意连接岛7之间有两座不同的桥。</p>
+<p>其中一个可以得最大的步行距离如下：</p>
+<p>·由岛5廾始。</p>
+<p>·步行长度为9的桥到岛1。</p>
+<p>·步行长度为8的桥到岛3。</p>
+<p>·步行长度为4的桥到岛6。</p>
+<p>·搭渡船由岛6到岛7。</p>
+<p>·步行长度为3的桥到岛2。</p>
+<p>最后，你到达岛2，，而你的总步行距离为9+8+4+3=24。</p>
+<p>只有岛4没有去。注意，上述游览结東时，你不能再游览这个岛。史准确她说：</p>
+<p>·你不可以步行去游览，因为没有桥连接岛2〔你现在的岛〕与岛4。</p>
+<p>·你不可以搭渡船去游览，因为你可由当前所在的岛2到达岛4。一个方法是用(2-7)桥，再搭你曾搭过的渡船由岛7去岛5，然后走(6-3)桥，最后走(3-4)桥。</p>
+</div></div>
+        </div>
+    </div>
+  
+  
+    
+    
+    
+    <div class="row">
+        <div class="column">
+          
+          <form action="/problem/6296/submit?contest_id=" method="post" onsubmit="return submit_code()" id="submit_code" enctype="multipart/form-data">
+            
+              <input name="language" type="hidden" id="form">
+              <input name="code" type="hidden">
+              <div class="ui grid">
+                <div class="four wide column" style="margin-right: -25px; ">
+                  <div class="ui attached vertical fluid pointing menu" id="languages-menu" style="height: 370px; overflow-y: scroll; overflow-x: hidden; ">
+                    
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp-noilinux" data-mode="cpp">
+                        C++ 14 (NOI)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 9.3.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item active" data-value="cpp" data-mode="cpp">
+                        C++ 20 (O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 10.2.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp-clang" data-mode="cpp">
+                        C++ 20 (Clang O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Clang 12.0.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp17" data-mode="cpp">
+                        C++ 17 (O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 10.2.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp17-clang" data-mode="cpp">
+                        C++ 17 (Clang O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Clang 12.0.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp14" data-mode="cpp">
+                        C++ 14 (O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 10.2.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp14-clang" data-mode="cpp">
+                        C++ 14 (Clang O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Clang 12.0.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp11" data-mode="cpp">
+                        C++ 11 (O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 10.2.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp11-clang" data-mode="cpp">
+                        C++ 11 (Clang O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Clang 12.0.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="c-noilinux" data-mode="cpp">
+                        C 11 (NOI)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 9.3.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="c" data-mode="cpp">
+                        C 17 (O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 10.2.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="c-clang" data-mode="c">
+                        C 17 (Clang O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Clang 12.0.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="python3" data-mode="python">
+                        Python 3
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Python 3.6.7</div>
+                      </a>
+                    
+                  </div>
+                </div>
+                <div class="twelve wide stretched column" style="position: relative; padding-left: 0; margin-left: calc(-1rem - 1px); width: calc(75% + 1rem + 13px) !important; ">
+                  <div id="editor" style="position: absolute; width: 100%; height: calc(100% - 28px); border: 1px solid #D4D4D5; overflow: hidden; " class="editor">
+                    
+<div class="ui active medium text loader">编辑器加载中 …</div>
+
+                  </div>
+                </div>
+                <div class="ui form" style="width: 100%; ">
+                  <div class="inline fields" style="width: 100%; ">
+                    <div class="field" style="margin: 0 auto; ">
+                      <label for="answer">或者，上传代码文件</label>
+                      <input type="file" id="answer" name="answer">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ui center aligned vertical segment" style="padding-bottom: 0; ">
+                <button type="submit" class="ui labeled icon button"><i class="ui edit icon"></i>提交</button>
+              </div>
+            
+          </form>
+        </div>
+    </div>
+    
+</div>
+
+
+<script type="text/javascript">
+  var editor;
+  window.onEditorLoaded(function () {
+    var editorElement = document.getElementById('editor');
+    var content = '';
+    
+    editor = window.createCodeEditor(editorElement, $('#languages-menu .item.active').data('mode'), content);
+    window.editor = editor;
+  });
+
+  var lastSubmitted = '';
+
+  function submit_code() {
+    if (!$('#submit_code input[name=answer]').val().trim() && !editor.getValue().trim()) return false;
+    $('#submit_code input[name=language]').val($('#languages-menu .item.active').data('value'));
+    lastSubmitted = editor.getValue();
+    $('#submit_code input[name=code]').val(editor.getValue());
+    return true;
+  }
+
+  $('#languages-menu')[0].scrollTop = $('#languages-menu .active')[0].offsetTop - $('#languages-menu')[0].firstElementChild.offsetTop;
+
+  $(function () {
+    $('#languages-menu .item').click(function() {
+      $(this)
+        .addClass('active')
+        .closest('.ui.menu')
+        .find('.item')
+          .not($(this))
+          .removeClass('active')
+      ;
+      monaco.editor.setModelLanguage(editor.getModel(), $(this).data('mode'));
+    });
+  });
+</script>
+
+
+</div>
+    <div class="ui vertical footer segment" style="margin-top: 15px; ">
+      <div class="ui center aligned container">
+        
+        <span><a href="http://www.beian.miit.gov.cn/" target="_blank" style="color: #999;">晋ICP备19011637号</a></span>
+        &nbsp;
+        
+        <span style="color: #999;">TYWZOJ Powered by <a href="https://github.com/syzoj/syzoj" target="_blank">SYZOJ</a>.</span>
+      </div>
+    </div>
+</div>
+<script src="https://cdn.tywzoj.top/cdnjs/semantic-ui/2.4.1/semantic.min.js"></script>
+<script src="https://cdn.tywzoj.top/cdnjs/Chart.js/2.7.3/Chart.bundle.min.js"></script>
+<script src="https://cdn.tywzoj.top/self/script.js?20220305"></script>
+</body>
+</html>
+

@@ -1,0 +1,462 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" style="position: fixed; width: 100%; overflow: hidden; ">
+<head>
+  <meta charset="utf-8">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=1200">
+  <title>食物链 - 题目 - TYWZOJ</title>
+  
+    <link rel="icon" href="https://cdn.tywzoj.top/self/icon.ico">
+  
+  <link href="https://cdn.tywzoj.top/cdnjs/semantic-ui/2.4.1/semantic.min.css" rel="stylesheet">
+  <link href="https://cdn.tywzoj.top/self/tomorrow.css?20220313" rel="stylesheet">
+  <link href="https://cdn.tywzoj.top/self/math.css" rel="stylesheet">
+  <link href="https://cdn.tywzoj.top/self/style.css?20181212" rel="stylesheet">
+  <link href="https://cdn.tywzoj.top/cdnjs/morris.js/0.5.1/morris.css" rel="stylesheet">
+  
+    <link href="https://cdn.tywzoj.top/google-fonts/fira-mono.css" rel="stylesheet">
+    <link href="https://cdn.tywzoj.top/google-fonts/lato.css" rel="stylesheet">
+    <link href="https://cdn.tywzoj.top/google-fonts/open-sans.css" rel="stylesheet">
+    <link href="https://cdn.tywzoj.top/google-fonts/exo-2.css" rel="stylesheet">
+  
+  <script src="https://cdn.tywzoj.top/cdnjs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://cdn.tywzoj.top/cdnjs/clipboard/2.0.10/clipboard.min.js"></script>
+  
+</head>
+<body style="position: relative; margin-top: 49px; height: calc(100% - 49px); overflow-y: overlay; ">
+<div class="ui fixed borderless menu" style="position: fixed; height: 49px; ">
+  <div class="ui container">
+    
+    <a class="header item" href="/"><img src="https://cdn.tywzoj.top/self/logo.svg"
+                                         style="width: 140px; height: 80px; "></a>
+    
+    <a class="item" href="/"><i class="home icon"></i> 首页</a>
+    
+      <a class="item active" href="/problems"><i class="list icon"></i>
+        题库</a>
+      <a class="item" href="/homeworks"><i
+          class="book icon"></i>
+        作业</a>
+      <a class="item" href="/contests"><i
+          class="calendar icon"></i> 比赛</a>
+      <a class="item" href="/submissions"><i
+          class="tasks icon"></i> 评测</a>
+      <a class="item" href="/ranklist"><i
+          class="signal icon"></i>
+        排名</a>
+      <a class="item" href="/userlist"><i class="user icon"></i>
+        用户</a>
+      <a class="item" href="/groups"><i class="users icon"></i>
+        用户组</a>
+      <a class="item"
+         href="/discussion/global"><i class="comments icon"></i> 讨论</a>
+    
+    <a class="item" href="/help"><i class="help circle icon"></i> 帮助</a>
+    
+    <div class="right menu">
+      
+        <a href="/user/2239" style="color: inherit; ">
+          <div class="ui simple dropdown item">
+            2026-J-W03
+            
+            <i class="dropdown icon"></i>
+            <div class="menu">
+              <a class="item" href="/user/2239/edit"><i class="edit icon"></i>修改资料</a>
+              <a class="item" id="theme-mode" onclick="setDark()"><i class="moon icon"></i>暗色主题</a>
+              
+              <a class="item" href-post="/logout?url=%2Fproblem%2F347"><i
+                  class="power icon"></i>注销</a>
+            </div>
+          </div>
+        </a>
+      
+      <script>
+        localStorage.getItem("dark-mode") && setDark();
+
+        function setLight() {
+          $("#dark-mode").remove();
+          $("#theme-mode")
+            .html('<i class="moon icon"></i>暗色主题')
+            .attr("onclick", "setDark()");
+          localStorage.removeItem("dark-mode");
+        }
+
+        function setDark() {
+          $("<link>").attr({
+            rel: "stylesheet",
+            type: "text/css",
+            href: "https://cdn.tywzoj.top/self/dark.css",
+            id: "dark-mode",
+          }).appendTo("head");
+          $("#theme-mode")
+            .html('<i class="sun icon"></i>明亮主题')
+            .attr("onclick", "setLight()");
+          localStorage.setItem("dark-mode", "1");
+        }
+      </script>
+    </div>
+  </div>
+</div>
+<div style="margin-top: 28px; ">
+  <div class="ui main container">
+
+<style>
+#languages-menu::-webkit-scrollbar, #testcase-menu::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+}
+
+#languages-menu .item::after, #testcase-menu .item::after {
+    display: none;
+}
+</style>
+
+<script>
+  window.pathLib = "https://cdn.tywzoj.top/cdnjs/";
+  window.pathSelfLib = "https://cdn.tywzoj.top/self/";
+  
+  var originalConsoleWarn = console.warn;
+  console.warn = function (message) {
+    if (message.startsWith('Duplicate definition of module')) return;
+    originalConsoleWarn.apply(console, arguments);
+  };
+</script>
+
+<!-- Load monaco-editor -->
+<script src="https://cdn.tywzoj.top/cdnjs/monaco-editor/0.16.2/min/vs/loader.js"></script>
+<script src="https://cdn.tywzoj.top/self/monaco-editor.js"></script>
+<link rel="stylesheet" href="https://cdn.tywzoj.top/self/monaco-editor.css">
+
+
+
+
+<div class="ui center aligned grid">
+    <div class="row">
+      <h1 class="ui header">
+        
+          #347. 食物链
+        
+      </h1>
+    </div>
+    
+      <div class="row" style="margin-top: -15px">
+          <span class="ui label">内存限制：256 MiB</span>
+          <span class="ui label">时间限制：1000 ms</span>
+          
+            <span class="ui label">标准输入输出</span>
+          
+      </div>
+    
+    
+      <div class="row" style="margin-top: -23px">
+          <span class="ui label">题目类型：传统</span>
+          <span class="ui label">评测方式：文本比较</span>
+      </div>
+    
+    
+        <div class="row" style="margin-top: -23px">
+            <span class="ui label">上传者：
+            
+              <a href="/user/1">admin</a>
+            
+            </span>
+            
+            <span class="ui label">用户限制： Lv.0</span>
+        </div>
+    
+</div>
+<div class="ui grid">
+  <div class="row">
+    <div class="column">
+      <div class="ui buttons">
+        
+          
+            <a class="small ui primary button" href="#submit_code">提交</a>
+          
+          <a class="small ui positive button" href="/submissions?problem_id=347">提交记录</a>
+          <a class="small ui orange button" href="/problem/347/statistics/fastest">统计</a>
+          
+          <a class="small ui yellow button" href="/problem/347/testdata">测试数据</a>
+          
+          
+          <a class="small ui brown button" href="/discussion/problem/347" style="position: relative; ">
+            讨论
+            
+          </a>
+        
+      </div>
+      
+        <div class="ui buttons right floated">
+          
+          
+        </div>
+      
+    </div>
+  </div>
+  
+  <div class="row">
+    <div class="column">
+      <h4 class="ui top attached block header">题目描述</h4>
+      <div class="ui bottom attached segment font-content"><div style="position: relative; overflow: hidden; transform: translate3d(0, 0, 0); "><p>动物王国中有三类动物A,B,C，这三类动物的食物链构成了有趣的环形。A吃B， B吃C，C吃A。</p>
+<p>现有N个动物，以1－N编号。每个动物都是A,B,C中的一种，但是我们并不知道它到底是哪一种。</p>
+<p>有人用两种说法对这N个动物所构成的食物链关系进行描述：</p>
+<p>第一种说法是“1 X Y”，表示X和Y是同类。</p>
+<p>第二种说法是“2 X Y”，表示X吃Y。</p>
+<p>此人对N个动物，用上述两种说法，一句接一句地说出K句话，这K句话有的是真的，有的是假的。当一句话满足下列三条之一时，这句话就是假话，否则就是真话。</p>
+<p>1）	当前的话与前面的某些真的话冲突，就是假话；</p>
+<p>2）	当前的话中X或Y比N大，就是假话；</p>
+<p>3）	当前的话表示X吃X，就是假话。</p>
+<p>你的任务是根据给定的N（1&lt;=N&lt;=50,000）和K句话（0&lt;=K&lt;=100,000），输出假话的总数。</p>
+</div></div>
+    </div>
+  </div>
+  
+  
+  <div class="row">
+    <div class="column">
+        <h4 class="ui top attached block header">输入格式</h4>
+        <div class="ui bottom attached segment font-content"><div style="position: relative; overflow: hidden; transform: translate3d(0, 0, 0); "><p>第一行是两个整数N和K，以一个空格分隔。
+以下K行每行是三个正整数 D，X，Y，两数之间用一个空格隔开，其中D表示说法的种类。
+若D=1，则表示X和Y是同类。
+若D=2，则表示X吃Y。</p>
+</div></div>
+    </div>
+  </div>
+  
+  
+    <div class="row">
+        <div class="column">
+          <h4 class="ui top attached block header">输出格式</h4>
+          <div class="ui bottom attached segment font-content"><div style="position: relative; overflow: hidden; transform: translate3d(0, 0, 0); "><p>只有一个整数，表示假话的数目。</p>
+</div></div>
+        </div>
+    </div>
+  
+  
+    <div class="row">
+        <div class="column">
+          <h4 class="ui top attached block header">样例</h4>
+          <div class="ui bottom attached segment font-content"><div style="position: relative; overflow: hidden; transform: translate3d(0, 0, 0); "><p><em>input</em></p>
+<div class="ui existing segment"><pre style="margin-top: 0; margin-bottom: 0; "><code>100 7
+1 101 1
+2 1 2 
+2 2 3     
+2 3 3     
+1 1 3     
+2 3 1     
+1 5 5     
+
+</code></pre></div>
+<p><em>output</em></p>
+<div class="ui existing segment"><pre style="margin-top: 0; margin-bottom: 0; "><code>3
+
+</code></pre></div>
+<p>样例解释
+<img src="https://i.loli.net/2019/09/09/M4tCjIoYXVzpm78.jpg" alt="" style="display: block; margin: 0px auto;"></p>
+</div></div>
+        </div>
+    </div>
+  
+  
+    <div class="row">
+        <div class="column">
+          <h4 class="ui top attached block header">数据范围与提示</h4>
+          <div class="ui bottom attached segment font-content"><div style="position: relative; overflow: hidden; transform: translate3d(0, 0, 0); "><p>时间限制：1s
+空间限制：256MB</p>
+</div></div>
+        </div>
+    </div>
+  
+  
+    <div class="row">
+      <div class="column">
+        <h4 class="ui block header" id="show_tag_title_div" style="margin-bottom: 0; margin-left: -1px; margin-right: -1px; "><a href="#" id="show_tag_button" style="color: #000; ">显示分类标签</a></h4>
+        <div class="ui bottom attached segment" style="display: none; " id="show_tag_div">
+          
+            <a href="/problems/tag/77" class="ui medium teal label">
+              并查集
+            </a>
+          
+        </div>
+      </div>
+    </div>
+    <script>
+    $(function () {
+      $('#show_tag_button').click(function (e) {
+        e.preventDefault();
+        $('#show_tag_title_div').addClass('top');
+        $('#show_tag_title_div').addClass('top attached');
+        $('#show_tag_title_div').text('分类标签');
+        $('#show_tag_div').css('display', '');
+      })
+    });
+    </script>
+  
+    
+    
+    
+    <div class="row">
+        <div class="column">
+          
+          <form action="/problem/347/submit?contest_id=" method="post" onsubmit="return submit_code()" id="submit_code" enctype="multipart/form-data">
+            
+              <input name="language" type="hidden" id="form">
+              <input name="code" type="hidden">
+              <div class="ui grid">
+                <div class="four wide column" style="margin-right: -25px; ">
+                  <div class="ui attached vertical fluid pointing menu" id="languages-menu" style="height: 370px; overflow-y: scroll; overflow-x: hidden; ">
+                    
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp-noilinux" data-mode="cpp">
+                        C++ 14 (NOI)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 9.3.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item active" data-value="cpp" data-mode="cpp">
+                        C++ 20 (O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 10.2.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp-clang" data-mode="cpp">
+                        C++ 20 (Clang O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Clang 12.0.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp17" data-mode="cpp">
+                        C++ 17 (O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 10.2.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp17-clang" data-mode="cpp">
+                        C++ 17 (Clang O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Clang 12.0.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp14" data-mode="cpp">
+                        C++ 14 (O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 10.2.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp14-clang" data-mode="cpp">
+                        C++ 14 (Clang O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Clang 12.0.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp11" data-mode="cpp">
+                        C++ 11 (O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 10.2.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp11-clang" data-mode="cpp">
+                        C++ 11 (Clang O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Clang 12.0.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="c-noilinux" data-mode="cpp">
+                        C 11 (NOI)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 9.3.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="c" data-mode="cpp">
+                        C 17 (O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 10.2.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="c-clang" data-mode="c">
+                        C 17 (Clang O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Clang 12.0.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="python3" data-mode="python">
+                        Python 3
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Python 3.6.7</div>
+                      </a>
+                    
+                  </div>
+                </div>
+                <div class="twelve wide stretched column" style="position: relative; padding-left: 0; margin-left: calc(-1rem - 1px); width: calc(75% + 1rem + 13px) !important; ">
+                  <div id="editor" style="position: absolute; width: 100%; height: calc(100% - 28px); border: 1px solid #D4D4D5; overflow: hidden; " class="editor">
+                    
+<div class="ui active medium text loader">编辑器加载中 …</div>
+
+                  </div>
+                </div>
+                <div class="ui form" style="width: 100%; ">
+                  <div class="inline fields" style="width: 100%; ">
+                    <div class="field" style="margin: 0 auto; ">
+                      <label for="answer">或者，上传代码文件</label>
+                      <input type="file" id="answer" name="answer">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ui center aligned vertical segment" style="padding-bottom: 0; ">
+                <button type="submit" class="ui labeled icon button"><i class="ui edit icon"></i>提交</button>
+              </div>
+            
+          </form>
+        </div>
+    </div>
+    
+</div>
+
+
+<script type="text/javascript">
+  var editor;
+  window.onEditorLoaded(function () {
+    var editorElement = document.getElementById('editor');
+    var content = '';
+    
+    editor = window.createCodeEditor(editorElement, $('#languages-menu .item.active').data('mode'), content);
+    window.editor = editor;
+  });
+
+  var lastSubmitted = '';
+
+  function submit_code() {
+    if (!$('#submit_code input[name=answer]').val().trim() && !editor.getValue().trim()) return false;
+    $('#submit_code input[name=language]').val($('#languages-menu .item.active').data('value'));
+    lastSubmitted = editor.getValue();
+    $('#submit_code input[name=code]').val(editor.getValue());
+    return true;
+  }
+
+  $('#languages-menu')[0].scrollTop = $('#languages-menu .active')[0].offsetTop - $('#languages-menu')[0].firstElementChild.offsetTop;
+
+  $(function () {
+    $('#languages-menu .item').click(function() {
+      $(this)
+        .addClass('active')
+        .closest('.ui.menu')
+        .find('.item')
+          .not($(this))
+          .removeClass('active')
+      ;
+      monaco.editor.setModelLanguage(editor.getModel(), $(this).data('mode'));
+    });
+  });
+</script>
+
+
+</div>
+    <div class="ui vertical footer segment" style="margin-top: 15px; ">
+      <div class="ui center aligned container">
+        
+        <span><a href="http://www.beian.miit.gov.cn/" target="_blank" style="color: #999;">晋ICP备19011637号</a></span>
+        &nbsp;
+        
+        <span style="color: #999;">TYWZOJ Powered by <a href="https://github.com/syzoj/syzoj" target="_blank">SYZOJ</a>.</span>
+      </div>
+    </div>
+</div>
+<script src="https://cdn.tywzoj.top/cdnjs/semantic-ui/2.4.1/semantic.min.js"></script>
+<script src="https://cdn.tywzoj.top/cdnjs/Chart.js/2.7.3/Chart.bundle.min.js"></script>
+<script src="https://cdn.tywzoj.top/self/script.js?20220305"></script>
+</body>
+</html>
+

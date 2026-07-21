@@ -1,0 +1,449 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" style="position: fixed; width: 100%; overflow: hidden; ">
+<head>
+  <meta charset="utf-8">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=1200">
+  <title>切割纸张 - 题目 - TYWZOJ</title>
+  
+    <link rel="icon" href="https://cdn.tywzoj.top/self/icon.ico">
+  
+  <link href="https://cdn.tywzoj.top/cdnjs/semantic-ui/2.4.1/semantic.min.css" rel="stylesheet">
+  <link href="https://cdn.tywzoj.top/self/tomorrow.css?20220313" rel="stylesheet">
+  <link href="https://cdn.tywzoj.top/self/math.css" rel="stylesheet">
+  <link href="https://cdn.tywzoj.top/self/style.css?20181212" rel="stylesheet">
+  <link href="https://cdn.tywzoj.top/cdnjs/morris.js/0.5.1/morris.css" rel="stylesheet">
+  
+    <link href="https://cdn.tywzoj.top/google-fonts/fira-mono.css" rel="stylesheet">
+    <link href="https://cdn.tywzoj.top/google-fonts/lato.css" rel="stylesheet">
+    <link href="https://cdn.tywzoj.top/google-fonts/open-sans.css" rel="stylesheet">
+    <link href="https://cdn.tywzoj.top/google-fonts/exo-2.css" rel="stylesheet">
+  
+  <script src="https://cdn.tywzoj.top/cdnjs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://cdn.tywzoj.top/cdnjs/clipboard/2.0.10/clipboard.min.js"></script>
+  
+</head>
+<body style="position: relative; margin-top: 49px; height: calc(100% - 49px); overflow-y: overlay; ">
+<div class="ui fixed borderless menu" style="position: fixed; height: 49px; ">
+  <div class="ui container">
+    
+    <a class="header item" href="/"><img src="https://cdn.tywzoj.top/self/logo.svg"
+                                         style="width: 140px; height: 80px; "></a>
+    
+    <a class="item" href="/"><i class="home icon"></i> 首页</a>
+    
+      <a class="item active" href="/problems"><i class="list icon"></i>
+        题库</a>
+      <a class="item" href="/homeworks"><i
+          class="book icon"></i>
+        作业</a>
+      <a class="item" href="/contests"><i
+          class="calendar icon"></i> 比赛</a>
+      <a class="item" href="/submissions"><i
+          class="tasks icon"></i> 评测</a>
+      <a class="item" href="/ranklist"><i
+          class="signal icon"></i>
+        排名</a>
+      <a class="item" href="/userlist"><i class="user icon"></i>
+        用户</a>
+      <a class="item" href="/groups"><i class="users icon"></i>
+        用户组</a>
+      <a class="item"
+         href="/discussion/global"><i class="comments icon"></i> 讨论</a>
+    
+    <a class="item" href="/help"><i class="help circle icon"></i> 帮助</a>
+    
+    <div class="right menu">
+      
+        <a href="/user/2239" style="color: inherit; ">
+          <div class="ui simple dropdown item">
+            2026-J-W03
+            
+            <i class="dropdown icon"></i>
+            <div class="menu">
+              <a class="item" href="/user/2239/edit"><i class="edit icon"></i>修改资料</a>
+              <a class="item" id="theme-mode" onclick="setDark()"><i class="moon icon"></i>暗色主题</a>
+              
+              <a class="item" href-post="/logout?url=%2Fproblem%2F622"><i
+                  class="power icon"></i>注销</a>
+            </div>
+          </div>
+        </a>
+      
+      <script>
+        localStorage.getItem("dark-mode") && setDark();
+
+        function setLight() {
+          $("#dark-mode").remove();
+          $("#theme-mode")
+            .html('<i class="moon icon"></i>暗色主题')
+            .attr("onclick", "setDark()");
+          localStorage.removeItem("dark-mode");
+        }
+
+        function setDark() {
+          $("<link>").attr({
+            rel: "stylesheet",
+            type: "text/css",
+            href: "https://cdn.tywzoj.top/self/dark.css",
+            id: "dark-mode",
+          }).appendTo("head");
+          $("#theme-mode")
+            .html('<i class="sun icon"></i>明亮主题')
+            .attr("onclick", "setLight()");
+          localStorage.setItem("dark-mode", "1");
+        }
+      </script>
+    </div>
+  </div>
+</div>
+<div style="margin-top: 28px; ">
+  <div class="ui main container">
+
+<style>
+#languages-menu::-webkit-scrollbar, #testcase-menu::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+}
+
+#languages-menu .item::after, #testcase-menu .item::after {
+    display: none;
+}
+</style>
+
+<script>
+  window.pathLib = "https://cdn.tywzoj.top/cdnjs/";
+  window.pathSelfLib = "https://cdn.tywzoj.top/self/";
+  
+  var originalConsoleWarn = console.warn;
+  console.warn = function (message) {
+    if (message.startsWith('Duplicate definition of module')) return;
+    originalConsoleWarn.apply(console, arguments);
+  };
+</script>
+
+<!-- Load monaco-editor -->
+<script src="https://cdn.tywzoj.top/cdnjs/monaco-editor/0.16.2/min/vs/loader.js"></script>
+<script src="https://cdn.tywzoj.top/self/monaco-editor.js"></script>
+<link rel="stylesheet" href="https://cdn.tywzoj.top/self/monaco-editor.css">
+
+
+
+
+<div class="ui center aligned grid">
+    <div class="row">
+      <h1 class="ui header">
+        
+          #622. 切割纸张
+        
+      </h1>
+    </div>
+    
+      <div class="row" style="margin-top: -15px">
+          <span class="ui label">内存限制：256 MiB</span>
+          <span class="ui label">时间限制：1000 ms</span>
+          
+            <span class="ui label">标准输入输出</span>
+          
+      </div>
+    
+    
+      <div class="row" style="margin-top: -23px">
+          <span class="ui label">题目类型：传统</span>
+          <span class="ui label">评测方式：文本比较</span>
+      </div>
+    
+    
+        <div class="row" style="margin-top: -23px">
+            <span class="ui label">上传者：
+            
+              <a href="/user/1">admin</a>
+            
+            </span>
+            
+            <span class="ui label">用户限制： Lv.0</span>
+        </div>
+    
+</div>
+<div class="ui grid">
+  <div class="row">
+    <div class="column">
+      <div class="ui buttons">
+        
+          
+            <a class="small ui primary button" href="#submit_code">提交</a>
+          
+          <a class="small ui positive button" href="/submissions?problem_id=622">提交记录</a>
+          <a class="small ui orange button" href="/problem/622/statistics/fastest">统计</a>
+          
+          <a class="small ui yellow button" href="/problem/622/testdata">测试数据</a>
+          
+          
+          <a class="small ui brown button" href="/discussion/problem/622" style="position: relative; ">
+            讨论
+            
+          </a>
+        
+      </div>
+      
+        <div class="ui buttons right floated">
+          
+          
+        </div>
+      
+    </div>
+  </div>
+  
+  <div class="row">
+    <div class="column">
+      <h4 class="ui top attached block header">题目描述</h4>
+      <div class="ui bottom attached segment font-content"><div style="position: relative; overflow: hidden; transform: translate3d(0, 0, 0); "><p>把一张矩形的纸按平行于边的方向剪开，会得到很多矩形小纸片。</p>
+<p>如下图所示，最外围的矩形表示纸张，中间的线条表示切口。以下图中的切割方法，竖直方向上被切为5部分，水平方向上被切为3部分。如果我们记竖直方向上每部分的宽度为ai，水平方向上每部分的高度为bi的话，这个切割方案就可以唯一确定了。
+<img src="data:image/jpeg;base64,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" style="display: block; margin: 0px auto;"></p>
+<p>你的任务是，给定一个切割方案，请编写程序计算一下：在此切割方案之下，最终得到的矩形小纸片有多少种（同样大小、形状的记为一种）。</p>
+</div></div>
+    </div>
+  </div>
+  
+  
+  <div class="row">
+    <div class="column">
+        <h4 class="ui top attached block header">输入格式</h4>
+        <div class="ui bottom attached segment font-content"><div style="position: relative; overflow: hidden; transform: translate3d(0, 0, 0); "><p>第一行为两个整数 m（2 &lt;= m &lt;= 100 ）、 n（2 &lt;= n &lt;= 100 ），分别表示竖直方向和水平方向切割几部分。</p>
+<p>第二行为m个整数，分别表示竖直方向上每个部分的宽度ai（1 &lt;= i &lt;= m），每个整数都不小于1，不大于50。</p>
+<p>第三行为n个整数，分别表示水平方向上每个部分的高度bi（1 &lt;= i &lt;= n)，不大于50。</p>
+</div></div>
+    </div>
+  </div>
+  
+  
+    <div class="row">
+        <div class="column">
+          <h4 class="ui top attached block header">输出格式</h4>
+          <div class="ui bottom attached segment font-content"><div style="position: relative; overflow: hidden; transform: translate3d(0, 0, 0); "><p>一个整数，表示得到的小纸片的种数。</p>
+</div></div>
+        </div>
+    </div>
+  
+  
+    <div class="row">
+        <div class="column">
+          <h4 class="ui top attached block header">样例</h4>
+          <div class="ui bottom attached segment font-content"><div style="position: relative; overflow: hidden; transform: translate3d(0, 0, 0); "><h4>输入样例1</h4>
+<div class="ui existing segment"><pre style="margin-top: 0; margin-bottom: 0; "><code>3 3
+1 2 3
+1 3 4
+</code></pre></div>
+<h4>输出样例1</h4>
+<div class="ui existing segment"><pre style="margin-top: 0; margin-bottom: 0; "><code>8
+</code></pre></div>
+</div></div>
+        </div>
+    </div>
+  
+  
+    <div class="row">
+        <div class="column">
+          <h4 class="ui top attached block header">数据范围与提示</h4>
+          <div class="ui bottom attached segment font-content"><div style="position: relative; overflow: hidden; transform: translate3d(0, 0, 0); "><p>2008年北京市小学生网络练习赛二（5）</p>
+</div></div>
+        </div>
+    </div>
+  
+  
+    <div class="row">
+      <div class="column">
+        <h4 class="ui block header" id="show_tag_title_div" style="margin-bottom: 0; margin-left: -1px; margin-right: -1px; "><a href="#" id="show_tag_button" style="color: #000; ">显示分类标签</a></h4>
+        <div class="ui bottom attached segment" style="display: none; " id="show_tag_div">
+          
+            <a href="/problems/tag/1" class="ui medium blue label">
+              入门
+            </a>
+          
+            <a href="/problems/tag/157" class="ui medium olive label">
+              二维数组
+            </a>
+          
+        </div>
+      </div>
+    </div>
+    <script>
+    $(function () {
+      $('#show_tag_button').click(function (e) {
+        e.preventDefault();
+        $('#show_tag_title_div').addClass('top');
+        $('#show_tag_title_div').addClass('top attached');
+        $('#show_tag_title_div').text('分类标签');
+        $('#show_tag_div').css('display', '');
+      })
+    });
+    </script>
+  
+    
+    
+    
+    <div class="row">
+        <div class="column">
+          
+          <form action="/problem/622/submit?contest_id=" method="post" onsubmit="return submit_code()" id="submit_code" enctype="multipart/form-data">
+            
+              <input name="language" type="hidden" id="form">
+              <input name="code" type="hidden">
+              <div class="ui grid">
+                <div class="four wide column" style="margin-right: -25px; ">
+                  <div class="ui attached vertical fluid pointing menu" id="languages-menu" style="height: 370px; overflow-y: scroll; overflow-x: hidden; ">
+                    
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp-noilinux" data-mode="cpp">
+                        C++ 14 (NOI)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 9.3.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item active" data-value="cpp" data-mode="cpp">
+                        C++ 20 (O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 10.2.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp-clang" data-mode="cpp">
+                        C++ 20 (Clang O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Clang 12.0.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp17" data-mode="cpp">
+                        C++ 17 (O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 10.2.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp17-clang" data-mode="cpp">
+                        C++ 17 (Clang O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Clang 12.0.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp14" data-mode="cpp">
+                        C++ 14 (O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 10.2.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp14-clang" data-mode="cpp">
+                        C++ 14 (Clang O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Clang 12.0.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp11" data-mode="cpp">
+                        C++ 11 (O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 10.2.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp11-clang" data-mode="cpp">
+                        C++ 11 (Clang O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Clang 12.0.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="c-noilinux" data-mode="cpp">
+                        C 11 (NOI)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 9.3.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="c" data-mode="cpp">
+                        C 17 (O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 10.2.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="c-clang" data-mode="c">
+                        C 17 (Clang O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Clang 12.0.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="python3" data-mode="python">
+                        Python 3
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Python 3.6.7</div>
+                      </a>
+                    
+                  </div>
+                </div>
+                <div class="twelve wide stretched column" style="position: relative; padding-left: 0; margin-left: calc(-1rem - 1px); width: calc(75% + 1rem + 13px) !important; ">
+                  <div id="editor" style="position: absolute; width: 100%; height: calc(100% - 28px); border: 1px solid #D4D4D5; overflow: hidden; " class="editor">
+                    
+<div class="ui active medium text loader">编辑器加载中 …</div>
+
+                  </div>
+                </div>
+                <div class="ui form" style="width: 100%; ">
+                  <div class="inline fields" style="width: 100%; ">
+                    <div class="field" style="margin: 0 auto; ">
+                      <label for="answer">或者，上传代码文件</label>
+                      <input type="file" id="answer" name="answer">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ui center aligned vertical segment" style="padding-bottom: 0; ">
+                <button type="submit" class="ui labeled icon button"><i class="ui edit icon"></i>提交</button>
+              </div>
+            
+          </form>
+        </div>
+    </div>
+    
+</div>
+
+
+<script type="text/javascript">
+  var editor;
+  window.onEditorLoaded(function () {
+    var editorElement = document.getElementById('editor');
+    var content = '';
+    
+    editor = window.createCodeEditor(editorElement, $('#languages-menu .item.active').data('mode'), content);
+    window.editor = editor;
+  });
+
+  var lastSubmitted = '';
+
+  function submit_code() {
+    if (!$('#submit_code input[name=answer]').val().trim() && !editor.getValue().trim()) return false;
+    $('#submit_code input[name=language]').val($('#languages-menu .item.active').data('value'));
+    lastSubmitted = editor.getValue();
+    $('#submit_code input[name=code]').val(editor.getValue());
+    return true;
+  }
+
+  $('#languages-menu')[0].scrollTop = $('#languages-menu .active')[0].offsetTop - $('#languages-menu')[0].firstElementChild.offsetTop;
+
+  $(function () {
+    $('#languages-menu .item').click(function() {
+      $(this)
+        .addClass('active')
+        .closest('.ui.menu')
+        .find('.item')
+          .not($(this))
+          .removeClass('active')
+      ;
+      monaco.editor.setModelLanguage(editor.getModel(), $(this).data('mode'));
+    });
+  });
+</script>
+
+
+</div>
+    <div class="ui vertical footer segment" style="margin-top: 15px; ">
+      <div class="ui center aligned container">
+        
+        <span><a href="http://www.beian.miit.gov.cn/" target="_blank" style="color: #999;">晋ICP备19011637号</a></span>
+        &nbsp;
+        
+        <span style="color: #999;">TYWZOJ Powered by <a href="https://github.com/syzoj/syzoj" target="_blank">SYZOJ</a>.</span>
+      </div>
+    </div>
+</div>
+<script src="https://cdn.tywzoj.top/cdnjs/semantic-ui/2.4.1/semantic.min.js"></script>
+<script src="https://cdn.tywzoj.top/cdnjs/Chart.js/2.7.3/Chart.bundle.min.js"></script>
+<script src="https://cdn.tywzoj.top/self/script.js?20220305"></script>
+</body>
+</html>
+

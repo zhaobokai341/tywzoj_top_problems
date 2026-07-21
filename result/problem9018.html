@@ -1,0 +1,438 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" style="position: fixed; width: 100%; overflow: hidden; ">
+<head>
+  <meta charset="utf-8">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=1200">
+  <title>[BZOJ3680][JSOI2004]平衡点 / 吊打XXX - 题目 - TYWZOJ</title>
+  
+    <link rel="icon" href="https://cdn.tywzoj.top/self/icon.ico">
+  
+  <link href="https://cdn.tywzoj.top/cdnjs/semantic-ui/2.4.1/semantic.min.css" rel="stylesheet">
+  <link href="https://cdn.tywzoj.top/self/tomorrow.css?20220313" rel="stylesheet">
+  <link href="https://cdn.tywzoj.top/self/math.css" rel="stylesheet">
+  <link href="https://cdn.tywzoj.top/self/style.css?20181212" rel="stylesheet">
+  <link href="https://cdn.tywzoj.top/cdnjs/morris.js/0.5.1/morris.css" rel="stylesheet">
+  
+    <link href="https://cdn.tywzoj.top/google-fonts/fira-mono.css" rel="stylesheet">
+    <link href="https://cdn.tywzoj.top/google-fonts/lato.css" rel="stylesheet">
+    <link href="https://cdn.tywzoj.top/google-fonts/open-sans.css" rel="stylesheet">
+    <link href="https://cdn.tywzoj.top/google-fonts/exo-2.css" rel="stylesheet">
+  
+  <script src="https://cdn.tywzoj.top/cdnjs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://cdn.tywzoj.top/cdnjs/clipboard/2.0.10/clipboard.min.js"></script>
+  
+</head>
+<body style="position: relative; margin-top: 49px; height: calc(100% - 49px); overflow-y: overlay; ">
+<div class="ui fixed borderless menu" style="position: fixed; height: 49px; ">
+  <div class="ui container">
+    
+    <a class="header item" href="/"><img src="https://cdn.tywzoj.top/self/logo.svg"
+                                         style="width: 140px; height: 80px; "></a>
+    
+    <a class="item" href="/"><i class="home icon"></i> 首页</a>
+    
+      <a class="item active" href="/problems"><i class="list icon"></i>
+        题库</a>
+      <a class="item" href="/homeworks"><i
+          class="book icon"></i>
+        作业</a>
+      <a class="item" href="/contests"><i
+          class="calendar icon"></i> 比赛</a>
+      <a class="item" href="/submissions"><i
+          class="tasks icon"></i> 评测</a>
+      <a class="item" href="/ranklist"><i
+          class="signal icon"></i>
+        排名</a>
+      <a class="item" href="/userlist"><i class="user icon"></i>
+        用户</a>
+      <a class="item" href="/groups"><i class="users icon"></i>
+        用户组</a>
+      <a class="item"
+         href="/discussion/global"><i class="comments icon"></i> 讨论</a>
+    
+    <a class="item" href="/help"><i class="help circle icon"></i> 帮助</a>
+    
+    <div class="right menu">
+      
+        <a href="/user/2239" style="color: inherit; ">
+          <div class="ui simple dropdown item">
+            2026-J-W03
+            
+            <i class="dropdown icon"></i>
+            <div class="menu">
+              <a class="item" href="/user/2239/edit"><i class="edit icon"></i>修改资料</a>
+              <a class="item" id="theme-mode" onclick="setDark()"><i class="moon icon"></i>暗色主题</a>
+              
+              <a class="item" href-post="/logout?url=%2Fproblem%2F9018"><i
+                  class="power icon"></i>注销</a>
+            </div>
+          </div>
+        </a>
+      
+      <script>
+        localStorage.getItem("dark-mode") && setDark();
+
+        function setLight() {
+          $("#dark-mode").remove();
+          $("#theme-mode")
+            .html('<i class="moon icon"></i>暗色主题')
+            .attr("onclick", "setDark()");
+          localStorage.removeItem("dark-mode");
+        }
+
+        function setDark() {
+          $("<link>").attr({
+            rel: "stylesheet",
+            type: "text/css",
+            href: "https://cdn.tywzoj.top/self/dark.css",
+            id: "dark-mode",
+          }).appendTo("head");
+          $("#theme-mode")
+            .html('<i class="sun icon"></i>明亮主题')
+            .attr("onclick", "setLight()");
+          localStorage.setItem("dark-mode", "1");
+        }
+      </script>
+    </div>
+  </div>
+</div>
+<div style="margin-top: 28px; ">
+  <div class="ui main container">
+
+<style>
+#languages-menu::-webkit-scrollbar, #testcase-menu::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+}
+
+#languages-menu .item::after, #testcase-menu .item::after {
+    display: none;
+}
+</style>
+
+<script>
+  window.pathLib = "https://cdn.tywzoj.top/cdnjs/";
+  window.pathSelfLib = "https://cdn.tywzoj.top/self/";
+  
+  var originalConsoleWarn = console.warn;
+  console.warn = function (message) {
+    if (message.startsWith('Duplicate definition of module')) return;
+    originalConsoleWarn.apply(console, arguments);
+  };
+</script>
+
+<!-- Load monaco-editor -->
+<script src="https://cdn.tywzoj.top/cdnjs/monaco-editor/0.16.2/min/vs/loader.js"></script>
+<script src="https://cdn.tywzoj.top/self/monaco-editor.js"></script>
+<link rel="stylesheet" href="https://cdn.tywzoj.top/self/monaco-editor.css">
+
+
+
+
+<div class="ui center aligned grid">
+    <div class="row">
+      <h1 class="ui header">
+        
+          #9018. [BZOJ3680][JSOI2004]平衡点 / 吊打XXX
+        
+      </h1>
+    </div>
+    
+      <div class="row" style="margin-top: -15px">
+          <span class="ui label">内存限制：256 MiB</span>
+          <span class="ui label">时间限制：1000 ms</span>
+          
+            <span class="ui label">标准输入输出</span>
+          
+      </div>
+    
+    
+      <div class="row" style="margin-top: -23px">
+          <span class="ui label">题目类型：传统</span>
+          <span class="ui label">评测方式：文本比较</span>
+      </div>
+    
+    
+        <div class="row" style="margin-top: -23px">
+            <span class="ui label">上传者：
+            
+              <a href="/user/15">Robert_JYH</a>
+            
+            </span>
+            
+            <span class="ui label">用户限制： Lv.0</span>
+        </div>
+    
+</div>
+<div class="ui grid">
+  <div class="row">
+    <div class="column">
+      <div class="ui buttons">
+        
+          
+            <a class="small ui primary button" href="#submit_code">提交</a>
+          
+          <a class="small ui positive button" href="/submissions?problem_id=9018">提交记录</a>
+          <a class="small ui orange button" href="/problem/9018/statistics/fastest">统计</a>
+          
+          <a class="small ui yellow button" href="/problem/9018/testdata">测试数据</a>
+          
+          
+          <a class="small ui brown button" href="/discussion/problem/9018" style="position: relative; ">
+            讨论
+            
+          </a>
+        
+      </div>
+      
+        <div class="ui buttons right floated">
+          
+          
+        </div>
+      
+    </div>
+  </div>
+  
+  <div class="row">
+    <div class="column">
+      <h4 class="ui top attached block header">题目描述</h4>
+      <div class="ui bottom attached segment font-content"><div style="position: relative; overflow: hidden; transform: translate3d(0, 0, 0); "><p>如图：有<svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.357ex" height="1.025ex" role="img" focusable="false" viewBox="0 -442 600 453" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path id="MJX-1-TEX-I-1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D45B" xlink:href="#MJX-1-TEX-I-1D45B"></use></g></g></g></svg>个重物，每个重物系在一条足够长的绳子上。每条绳子自上而下穿过桌面上的洞，然后系在一起。图中X处就是公共的绳结。假设绳子是完全弹性的（不会造成能量损失），桌子足够高（因而重物不会垂到地上），且忽略所有的摩擦。</p>
+<p>问绳结X最终平衡于何处。</p>
+<p>注意：桌面上的洞都比绳结X小得多，所以即使某个重物特别重，绳结X也不可能穿过桌面上的洞掉下来，最多是卡在某个洞口处。</p>
+<p><img src="data:image/png;base64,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" alt="" style="display: block; margin: 0px auto;"></p>
+</div></div>
+    </div>
+  </div>
+  
+  
+  <div class="row">
+    <div class="column">
+        <h4 class="ui top attached block header">输入格式</h4>
+        <div class="ui bottom attached segment font-content"><div style="position: relative; overflow: hidden; transform: translate3d(0, 0, 0); "><p>文件的第一行为一个正整数<svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.357ex" height="1.025ex" role="img" focusable="false" viewBox="0 -442 600 453" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path id="MJX-1-TEX-I-1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D45B" xlink:href="#MJX-1-TEX-I-1D45B"></use></g></g></g></svg>（<svg style="vertical-align: -0.312ex;" xmlns="http://www.w3.org/2000/svg" width="14.179ex" height="1.819ex" role="img" focusable="false" viewBox="0 -666 6267.1 804" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path id="MJX-2-TEX-N-31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path id="MJX-2-TEX-N-2264" d="M674 636Q682 636 688 630T694 615T687 601Q686 600 417 472L151 346L399 228Q687 92 691 87Q694 81 694 76Q694 58 676 56H670L382 192Q92 329 90 331Q83 336 83 348Q84 359 96 365Q104 369 382 500T665 634Q669 636 674 636ZM84 -118Q84 -108 99 -98H678Q694 -104 694 -118Q694 -130 679 -138H98Q84 -131 84 -118Z"></path><path id="MJX-2-TEX-I-1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"></path><path id="MJX-2-TEX-N-30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><use data-c="31" xlink:href="#MJX-2-TEX-N-31"></use></g><g data-mml-node="mo" transform="translate(777.8,0)"><use data-c="2264" xlink:href="#MJX-2-TEX-N-2264"></use></g><g data-mml-node="mi" transform="translate(1833.6,0)"><use data-c="1D45B" xlink:href="#MJX-2-TEX-I-1D45B"></use></g><g data-mml-node="mo" transform="translate(2711.3,0)"><use data-c="2264" xlink:href="#MJX-2-TEX-N-2264"></use></g><g data-mml-node="mn" transform="translate(3767.1,0)"><use data-c="31" xlink:href="#MJX-2-TEX-N-31"></use><use data-c="30" xlink:href="#MJX-2-TEX-N-30" transform="translate(500,0)"></use><use data-c="30" xlink:href="#MJX-2-TEX-N-30" transform="translate(1000,0)"></use><use data-c="30" xlink:href="#MJX-2-TEX-N-30" transform="translate(1500,0)"></use><use data-c="30" xlink:href="#MJX-2-TEX-N-30" transform="translate(2000,0)"></use></g></g></g></svg>），表示重物和洞的数目。<br>
+接下来的<svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.357ex" height="1.025ex" role="img" focusable="false" viewBox="0 -442 600 453" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path id="MJX-3-TEX-I-1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D45B" xlink:href="#MJX-3-TEX-I-1D45B"></use></g></g></g></svg>行，每行是3个整数：<svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="10.379ex" height="1.595ex" role="img" focusable="false" viewBox="0 -683 4587.3 705" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path id="MJX-4-TEX-I-1D44B" d="M42 0H40Q26 0 26 11Q26 15 29 27Q33 41 36 43T55 46Q141 49 190 98Q200 108 306 224T411 342Q302 620 297 625Q288 636 234 637H206Q200 643 200 645T202 664Q206 677 212 683H226Q260 681 347 681Q380 681 408 681T453 682T473 682Q490 682 490 671Q490 670 488 658Q484 643 481 640T465 637Q434 634 411 620L488 426L541 485Q646 598 646 610Q646 628 622 635Q617 635 609 637Q594 637 594 648Q594 650 596 664Q600 677 606 683H618Q619 683 643 683T697 681T738 680Q828 680 837 683H845Q852 676 852 672Q850 647 840 637H824Q790 636 763 628T722 611T698 593L687 584Q687 585 592 480L505 384Q505 383 536 304T601 142T638 56Q648 47 699 46Q734 46 734 37Q734 35 732 23Q728 7 725 4T711 1Q708 1 678 1T589 2Q528 2 496 2T461 1Q444 1 444 10Q444 11 446 25Q448 35 450 39T455 44T464 46T480 47T506 54Q523 62 523 64Q522 64 476 181L429 299Q241 95 236 84Q232 76 232 72Q232 53 261 47Q262 47 267 47T273 46Q276 46 277 46T280 45T283 42T284 35Q284 26 282 19Q279 6 276 4T261 1Q258 1 243 1T201 2T142 2Q64 2 42 0Z"></path><path id="MJX-4-TEX-I-1D456" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"></path><path id="MJX-4-TEX-N-2E" d="M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z"></path><path id="MJX-4-TEX-I-1D44C" d="M66 637Q54 637 49 637T39 638T32 641T30 647T33 664T42 682Q44 683 56 683Q104 680 165 680Q288 680 306 683H316Q322 677 322 674T320 656Q316 643 310 637H298Q242 637 242 624Q242 619 292 477T343 333L346 336Q350 340 358 349T379 373T411 410T454 461Q546 568 561 587T577 618Q577 634 545 637Q528 637 528 647Q528 649 530 661Q533 676 535 679T549 683Q551 683 578 682T657 680Q684 680 713 681T746 682Q763 682 763 673Q763 669 760 657T755 643Q753 637 734 637Q662 632 617 587Q608 578 477 424L348 273L322 169Q295 62 295 57Q295 46 363 46Q379 46 384 45T390 35Q390 33 388 23Q384 6 382 4T366 1Q361 1 324 1T232 2Q170 2 138 2T102 1Q84 1 84 9Q84 14 87 24Q88 27 89 30T90 35T91 39T93 42T96 44T101 45T107 45T116 46T129 46Q168 47 180 50T198 63Q201 68 227 171L252 274L129 623Q128 624 127 625T125 627T122 629T118 631T113 633T105 634T96 635T83 636T66 637Z"></path><path id="MJX-4-TEX-I-1D44A" d="M436 683Q450 683 486 682T553 680Q604 680 638 681T677 682Q695 682 695 674Q695 670 692 659Q687 641 683 639T661 637Q636 636 621 632T600 624T597 615Q597 603 613 377T629 138L631 141Q633 144 637 151T649 170T666 200T690 241T720 295T759 362Q863 546 877 572T892 604Q892 619 873 628T831 637Q817 637 817 647Q817 650 819 660Q823 676 825 679T839 682Q842 682 856 682T895 682T949 681Q1015 681 1034 683Q1048 683 1048 672Q1048 666 1045 655T1038 640T1028 637Q1006 637 988 631T958 617T939 600T927 584L923 578L754 282Q586 -14 585 -15Q579 -22 561 -22Q546 -22 542 -17Q539 -14 523 229T506 480L494 462Q472 425 366 239Q222 -13 220 -15T215 -19Q210 -22 197 -22Q178 -22 176 -15Q176 -12 154 304T131 622Q129 631 121 633T82 637H58Q51 644 51 648Q52 671 64 683H76Q118 680 176 680Q301 680 313 683H323Q329 677 329 674T327 656Q322 641 318 637H297Q236 634 232 620Q262 160 266 136L501 550L499 587Q496 629 489 632Q483 636 447 637Q428 637 422 639T416 648Q416 650 418 660Q419 664 420 669T421 676T424 680T428 682T436 683Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D44B" xlink:href="#MJX-4-TEX-I-1D44B"></use></g><g data-mml-node="mi" transform="translate(852,0)"><use data-c="1D456" xlink:href="#MJX-4-TEX-I-1D456"></use></g><g data-mml-node="mo" transform="translate(1197,0)"><use data-c="2E" xlink:href="#MJX-4-TEX-N-2E"></use></g><g data-mml-node="mi" transform="translate(1641.7,0)"><use data-c="1D44C" xlink:href="#MJX-4-TEX-I-1D44C"></use></g><g data-mml-node="mi" transform="translate(2404.7,0)"><use data-c="1D456" xlink:href="#MJX-4-TEX-I-1D456"></use></g><g data-mml-node="mo" transform="translate(2749.7,0)"><use data-c="2E" xlink:href="#MJX-4-TEX-N-2E"></use></g><g data-mml-node="mi" transform="translate(3194.3,0)"><use data-c="1D44A" xlink:href="#MJX-4-TEX-I-1D44A"></use></g><g data-mml-node="mi" transform="translate(4242.3,0)"><use data-c="1D456" xlink:href="#MJX-4-TEX-I-1D456"></use></g></g></g></svg>，分别表示第<svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="0.781ex" height="1.52ex" role="img" focusable="false" viewBox="0 -661 345 672" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path id="MJX-5-TEX-I-1D456" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D456" xlink:href="#MJX-5-TEX-I-1D456"></use></g></g></g></svg>个洞的坐标以及第<svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="0.781ex" height="1.52ex" role="img" focusable="false" viewBox="0 -661 345 672" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path id="MJX-6-TEX-I-1D456" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D456" xlink:href="#MJX-6-TEX-I-1D456"></use></g></g></g></svg>个重物的重量。(<svg style="vertical-align: -0.464ex;" xmlns="http://www.w3.org/2000/svg" width="40.225ex" height="1.971ex" role="img" focusable="false" viewBox="0 -666 17779.6 871" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path id="MJX-7-TEX-N-2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"></path><path id="MJX-7-TEX-N-31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path id="MJX-7-TEX-N-30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"></path><path id="MJX-7-TEX-N-2264" d="M674 636Q682 636 688 630T694 615T687 601Q686 600 417 472L151 346L399 228Q687 92 691 87Q694 81 694 76Q694 58 676 56H670L382 192Q92 329 90 331Q83 336 83 348Q84 359 96 365Q104 369 382 500T665 634Q669 636 674 636ZM84 -118Q84 -108 99 -98H678Q694 -104 694 -118Q694 -130 679 -138H98Q84 -131 84 -118Z"></path><path id="MJX-7-TEX-I-1D465" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z"></path><path id="MJX-7-TEX-N-2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"></path><path id="MJX-7-TEX-I-1D466" d="M21 287Q21 301 36 335T84 406T158 442Q199 442 224 419T250 355Q248 336 247 334Q247 331 231 288T198 191T182 105Q182 62 196 45T238 27Q261 27 281 38T312 61T339 94Q339 95 344 114T358 173T377 247Q415 397 419 404Q432 431 462 431Q475 431 483 424T494 412T496 403Q496 390 447 193T391 -23Q363 -106 294 -155T156 -205Q111 -205 77 -183T43 -117Q43 -95 50 -80T69 -58T89 -48T106 -45Q150 -45 150 -87Q150 -107 138 -122T115 -142T102 -147L99 -148Q101 -153 118 -160T152 -167H160Q177 -167 186 -165Q219 -156 247 -127T290 -65T313 -9T321 21L315 17Q309 13 296 6T270 -6Q250 -11 231 -11Q185 -11 150 11T104 82Q103 89 103 113Q103 170 138 262T173 379Q173 380 173 381Q173 390 173 393T169 400T158 404H154Q131 404 112 385T82 344T65 302T57 280Q55 278 41 278H27Q21 284 21 287Z"></path><path id="MJX-7-TEX-I-1D464" d="M580 385Q580 406 599 424T641 443Q659 443 674 425T690 368Q690 339 671 253Q656 197 644 161T609 80T554 12T482 -11Q438 -11 404 5T355 48Q354 47 352 44Q311 -11 252 -11Q226 -11 202 -5T155 14T118 53T104 116Q104 170 138 262T173 379Q173 380 173 381Q173 390 173 393T169 400T158 404H154Q131 404 112 385T82 344T65 302T57 280Q55 278 41 278H27Q21 284 21 287Q21 293 29 315T52 366T96 418T161 441Q204 441 227 416T250 358Q250 340 217 250T184 111Q184 65 205 46T258 26Q301 26 334 87L339 96V119Q339 122 339 128T340 136T341 143T342 152T345 165T348 182T354 206T362 238T373 281Q402 395 406 404Q419 431 449 431Q468 431 475 421T483 402Q483 389 454 274T422 142Q420 131 420 107V100Q420 85 423 71T442 42T487 26Q558 26 600 148Q609 171 620 213T632 273Q632 306 619 325T593 357T580 385Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo"><use data-c="2212" xlink:href="#MJX-7-TEX-N-2212"></use></g><g data-mml-node="mn" transform="translate(778,0)"><use data-c="31" xlink:href="#MJX-7-TEX-N-31"></use><use data-c="30" xlink:href="#MJX-7-TEX-N-30" transform="translate(500,0)"></use><use data-c="30" xlink:href="#MJX-7-TEX-N-30" transform="translate(1000,0)"></use><use data-c="30" xlink:href="#MJX-7-TEX-N-30" transform="translate(1500,0)"></use><use data-c="30" xlink:href="#MJX-7-TEX-N-30" transform="translate(2000,0)"></use><use data-c="30" xlink:href="#MJX-7-TEX-N-30" transform="translate(2500,0)"></use></g><g data-mml-node="mo" transform="translate(4055.8,0)"><use data-c="2264" xlink:href="#MJX-7-TEX-N-2264"></use></g><g data-mml-node="mi" transform="translate(5111.6,0)"><use data-c="1D465" xlink:href="#MJX-7-TEX-I-1D465"></use></g><g data-mml-node="mo" transform="translate(5683.6,0)"><use data-c="2C" xlink:href="#MJX-7-TEX-N-2C"></use></g><g data-mml-node="mi" transform="translate(6128.2,0)"><use data-c="1D466" xlink:href="#MJX-7-TEX-I-1D466"></use></g><g data-mml-node="mo" transform="translate(6896,0)"><use data-c="2264" xlink:href="#MJX-7-TEX-N-2264"></use></g><g data-mml-node="mn" transform="translate(7951.8,0)"><use data-c="31" xlink:href="#MJX-7-TEX-N-31"></use><use data-c="30" xlink:href="#MJX-7-TEX-N-30" transform="translate(500,0)"></use><use data-c="30" xlink:href="#MJX-7-TEX-N-30" transform="translate(1000,0)"></use><use data-c="30" xlink:href="#MJX-7-TEX-N-30" transform="translate(1500,0)"></use><use data-c="30" xlink:href="#MJX-7-TEX-N-30" transform="translate(2000,0)"></use><use data-c="30" xlink:href="#MJX-7-TEX-N-30" transform="translate(2500,0)"></use></g><g data-mml-node="mo" transform="translate(10951.8,0)"><use data-c="2C" xlink:href="#MJX-7-TEX-N-2C"></use></g><g data-mml-node="mn" transform="translate(11396.4,0)"><use data-c="30" xlink:href="#MJX-7-TEX-N-30"></use></g><g data-mml-node="mo" transform="translate(12174.2,0)"><use data-c="2264" xlink:href="#MJX-7-TEX-N-2264"></use></g><g data-mml-node="mi" transform="translate(13230,0)"><use data-c="1D464" xlink:href="#MJX-7-TEX-I-1D464"></use></g><g data-mml-node="mo" transform="translate(14223.8,0)"><use data-c="2264" xlink:href="#MJX-7-TEX-N-2264"></use></g><g data-mml-node="mn" transform="translate(15279.6,0)"><use data-c="31" xlink:href="#MJX-7-TEX-N-31"></use><use data-c="30" xlink:href="#MJX-7-TEX-N-30" transform="translate(500,0)"></use><use data-c="30" xlink:href="#MJX-7-TEX-N-30" transform="translate(1000,0)"></use><use data-c="30" xlink:href="#MJX-7-TEX-N-30" transform="translate(1500,0)"></use><use data-c="30" xlink:href="#MJX-7-TEX-N-30" transform="translate(2000,0)"></use></g></g></g></svg> )</p>
+</div></div>
+    </div>
+  </div>
+  
+  
+    <div class="row">
+        <div class="column">
+          <h4 class="ui top attached block header">输出格式</h4>
+          <div class="ui bottom attached segment font-content"><div style="position: relative; overflow: hidden; transform: translate3d(0, 0, 0); "><p>你的程序必须输出两个浮点数（保留小数点后三位），分别表示处于最终平衡状态时绳结X的横坐标和纵坐标。两个数以一个空格隔开。</p>
+</div></div>
+        </div>
+    </div>
+  
+  
+    <div class="row">
+        <div class="column">
+          <h4 class="ui top attached block header">样例</h4>
+          <div class="ui bottom attached segment font-content"><div style="position: relative; overflow: hidden; transform: translate3d(0, 0, 0); "><h3>输入样例 #1</h3>
+            <div class="ui existing segment"><pre style="margin-top: 0; margin-bottom: 0; "><code>3
+0 0 1
+0 2 1
+1 1 1</code></pre></div>
+            <h3>输出样例 #1</h3>
+            <div class="ui existing segment"><pre style="margin-top: 0; margin-bottom: 0; "><code>0.577 1.000</code></pre></div></div></div>
+        </div>
+    </div>
+  
+  
+  
+    <div class="row">
+      <div class="column">
+        <h4 class="ui block header" id="show_tag_title_div" style="margin-bottom: 0; margin-left: -1px; margin-right: -1px; "><a href="#" id="show_tag_button" style="color: #000; ">显示分类标签</a></h4>
+        <div class="ui bottom attached segment" style="display: none; " id="show_tag_div">
+          
+            <a href="/problems/tag/240" class="ui medium pink label">
+              模拟退火
+            </a>
+          
+            <a href="/problems/tag/178" class="ui medium pink label">
+              计算几何
+            </a>
+          
+        </div>
+      </div>
+    </div>
+    <script>
+    $(function () {
+      $('#show_tag_button').click(function (e) {
+        e.preventDefault();
+        $('#show_tag_title_div').addClass('top');
+        $('#show_tag_title_div').addClass('top attached');
+        $('#show_tag_title_div').text('分类标签');
+        $('#show_tag_div').css('display', '');
+      })
+    });
+    </script>
+  
+    
+    
+    
+    <div class="row">
+        <div class="column">
+          
+          <form action="/problem/9018/submit?contest_id=" method="post" onsubmit="return submit_code()" id="submit_code" enctype="multipart/form-data">
+            
+              <input name="language" type="hidden" id="form">
+              <input name="code" type="hidden">
+              <div class="ui grid">
+                <div class="four wide column" style="margin-right: -25px; ">
+                  <div class="ui attached vertical fluid pointing menu" id="languages-menu" style="height: 370px; overflow-y: scroll; overflow-x: hidden; ">
+                    
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp-noilinux" data-mode="cpp">
+                        C++ 14 (NOI)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 9.3.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item active" data-value="cpp" data-mode="cpp">
+                        C++ 20 (O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 10.2.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp-clang" data-mode="cpp">
+                        C++ 20 (Clang O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Clang 12.0.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp17" data-mode="cpp">
+                        C++ 17 (O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 10.2.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp17-clang" data-mode="cpp">
+                        C++ 17 (Clang O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Clang 12.0.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp14" data-mode="cpp">
+                        C++ 14 (O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 10.2.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp14-clang" data-mode="cpp">
+                        C++ 14 (Clang O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Clang 12.0.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp11" data-mode="cpp">
+                        C++ 11 (O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 10.2.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="cpp11-clang" data-mode="cpp">
+                        C++ 11 (Clang O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Clang 12.0.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="c-noilinux" data-mode="cpp">
+                        C 11 (NOI)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 9.3.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="c" data-mode="cpp">
+                        C 17 (O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">GCC 10.2.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="c-clang" data-mode="c">
+                        C 17 (Clang O2)
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Clang 12.0.0</div>
+                      </a>
+                    
+                      <a style="border-radius: 0; " class="item" data-value="python3" data-mode="python">
+                        Python 3
+                        <div class="ui right floated" style="opacity: 0.4; margin-top: 8px; font-size: 0.7em; ">Python 3.6.7</div>
+                      </a>
+                    
+                  </div>
+                </div>
+                <div class="twelve wide stretched column" style="position: relative; padding-left: 0; margin-left: calc(-1rem - 1px); width: calc(75% + 1rem + 13px) !important; ">
+                  <div id="editor" style="position: absolute; width: 100%; height: calc(100% - 28px); border: 1px solid #D4D4D5; overflow: hidden; " class="editor">
+                    
+<div class="ui active medium text loader">编辑器加载中 …</div>
+
+                  </div>
+                </div>
+                <div class="ui form" style="width: 100%; ">
+                  <div class="inline fields" style="width: 100%; ">
+                    <div class="field" style="margin: 0 auto; ">
+                      <label for="answer">或者，上传代码文件</label>
+                      <input type="file" id="answer" name="answer">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ui center aligned vertical segment" style="padding-bottom: 0; ">
+                <button type="submit" class="ui labeled icon button"><i class="ui edit icon"></i>提交</button>
+              </div>
+            
+          </form>
+        </div>
+    </div>
+    
+</div>
+
+
+<script type="text/javascript">
+  var editor;
+  window.onEditorLoaded(function () {
+    var editorElement = document.getElementById('editor');
+    var content = '';
+    
+    editor = window.createCodeEditor(editorElement, $('#languages-menu .item.active').data('mode'), content);
+    window.editor = editor;
+  });
+
+  var lastSubmitted = '';
+
+  function submit_code() {
+    if (!$('#submit_code input[name=answer]').val().trim() && !editor.getValue().trim()) return false;
+    $('#submit_code input[name=language]').val($('#languages-menu .item.active').data('value'));
+    lastSubmitted = editor.getValue();
+    $('#submit_code input[name=code]').val(editor.getValue());
+    return true;
+  }
+
+  $('#languages-menu')[0].scrollTop = $('#languages-menu .active')[0].offsetTop - $('#languages-menu')[0].firstElementChild.offsetTop;
+
+  $(function () {
+    $('#languages-menu .item').click(function() {
+      $(this)
+        .addClass('active')
+        .closest('.ui.menu')
+        .find('.item')
+          .not($(this))
+          .removeClass('active')
+      ;
+      monaco.editor.setModelLanguage(editor.getModel(), $(this).data('mode'));
+    });
+  });
+</script>
+
+
+</div>
+    <div class="ui vertical footer segment" style="margin-top: 15px; ">
+      <div class="ui center aligned container">
+        
+        <span><a href="http://www.beian.miit.gov.cn/" target="_blank" style="color: #999;">晋ICP备19011637号</a></span>
+        &nbsp;
+        
+        <span style="color: #999;">TYWZOJ Powered by <a href="https://github.com/syzoj/syzoj" target="_blank">SYZOJ</a>.</span>
+      </div>
+    </div>
+</div>
+<script src="https://cdn.tywzoj.top/cdnjs/semantic-ui/2.4.1/semantic.min.js"></script>
+<script src="https://cdn.tywzoj.top/cdnjs/Chart.js/2.7.3/Chart.bundle.min.js"></script>
+<script src="https://cdn.tywzoj.top/self/script.js?20220305"></script>
+</body>
+</html>
+
